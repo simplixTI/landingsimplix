@@ -10,6 +10,55 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   /* ---------------------------------------------------------
+     IDIOMA
+     Cada idioma tem a sua propria pagina (/ e /en/), entao o
+     documento ja diz qual e. `data-base` resolve o caminho dos
+     arquivos para quem esta numa subpasta.
+     --------------------------------------------------------- */
+  var LANG = (document.documentElement.lang || 'pt').toLowerCase().indexOf('en') === 0 ? 'en' : 'pt';
+  var BASE = document.documentElement.getAttribute('data-base') || '';
+
+  var COPY = {
+    pt: {
+      own:        'Produto próprio da Simplix',
+      forClient:  'Projeto para cliente',
+      live:       'Em operação',
+      liveClient: 'Em operação para cliente',
+      shotAlt:    'Tela de ',
+      soon:       'imagem em breve',
+      errRequired:'Campo obrigatório.',
+      errName:    'Diz como a gente te chama.',
+      errEmail:   'Precisamos de um e-mail válido para responder.',
+      errPick:    'Selecione uma opção, mesmo que seja "ainda não sei".',
+      errMsg:     'Duas linhas já bastam: o que precisa existir.',
+      missing:    'Faltou preencher um campo.',
+      sending:    'Enviando…',
+      sent:       'Enviado',
+      ok:         'Recebido. Respondemos de contato@simplix.digital.',
+      failed:     'Não consegui enviar. Escreva direto para contato@simplix.digital.'
+    },
+    en: {
+      own:        'Simplix product',
+      forClient:  'Built for a client',
+      live:       'Live',
+      liveClient: 'Live, for a client',
+      shotAlt:    'Screen of ',
+      soon:       'image coming soon',
+      errRequired:'This field is required.',
+      errName:    'Tell us what to call you.',
+      errEmail:   'We need a valid email to reply.',
+      errPick:    'Pick an option, even if it is "not sure yet".',
+      errMsg:     'Two lines is enough: what needs to exist.',
+      missing:    'A field is still empty.',
+      sending:    'Sending…',
+      sent:       'Sent',
+      ok:         'Got it. We reply from contato@simplix.digital.',
+      failed:     'Could not send. Write to contato@simplix.digital directly.'
+    }
+  };
+  var T = COPY[LANG];
+
+  /* ---------------------------------------------------------
      DADOS — somente o que a Simplix informou.
 
      `own` separa produto próprio de trabalho feito PARA cliente.
@@ -19,17 +68,17 @@
      o endereço, não a descrição. Nada é inventado.
      --------------------------------------------------------- */
   var WORK = [
-    { name:'BeMyGuest',           kind:'Aplicativo', what:'Gestão de porta de evento',         own:true,  url:null,                                shot:'bemyguest' },
-    { name:'Gamma',               kind:'Aplicativo', what:'Mobilidade aquática',               own:true,  url:null,                                shot:'gamma' },
-    { name:'RastaHale',           kind:'Aplicativo', what:'Streaming de aulas de luta',        own:true,  url:null,                                shot:'rastahale' },
-    { name:'ERP de RH',           kind:'SaaS',       what:'Plataforma de RH para a Dharma AI', own:false, url:null,                                shot:'dharma-erp' },
-    { name:'4uTech',              kind:'Website',    what:'',                                  own:false, url:'https://4utech.com.br',             shot:'4utech' },
-    { name:'NT Agência 360',      kind:'Website',    what:'NewTech',                           own:false, url:'https://ntagencia360.com.br',       shot:'ntagencia360' },
-    { name:'Instituto Itamaraty', kind:'Website',    what:'',                                  own:false, url:'https://institutoitamaraty.com.br', shot:'institutoitamaraty' },
-    { name:'Maximus Solutions',   kind:'Website',    what:'',                                  own:false, url:'https://maximussolutions.app',      shot:'maximus' },
-    { name:'Campanha 360',        kind:'Website',    what:'',                                  own:false, url:'https://campanha360.com.br',        shot:'campanha360' },
-    { name:'Faith On',            kind:'Website',    what:'',                                  own:false, url:'https://faithon.ai',                shot:'faithon' },
-    { name:'Zero Red',            kind:'Website',    what:'',                                  own:false, url:'https://zerored.club',              shot:'zerored' }
+    { name:'BeMyGuest',           kind:'Aplicativo', kindEn:'App',     what:{ pt:'Gestão de porta de evento',         en:'Event door and guest-list management' }, own:true,  url:null,                                shot:'bemyguest' },
+    { name:'Gamma',               kind:'Aplicativo', kindEn:'App',     what:{ pt:'Mobilidade aquática',               en:'Water mobility' },                      own:true,  url:null,                                shot:'gamma' },
+    { name:'RastaHale',           kind:'Aplicativo', kindEn:'App',     what:{ pt:'Streaming de aulas de luta',        en:'Martial-arts class streaming' },        own:true,  url:null,                                shot:'rastahale' },
+    { name:'ERP de RH',           kind:'SaaS',       kindEn:'SaaS',    what:{ pt:'Plataforma de RH para a Dharma AI', en:'HR platform for Dharma AI' },           own:false, url:null,                                shot:'dharma-erp' },
+    { name:'4uTech',              kind:'Website',    kindEn:'Website', what:{ pt:'', en:'' },                                                                     own:false, url:'https://4utech.com.br',             shot:'4utech' },
+    { name:'NT Agência 360',      kind:'Website',    kindEn:'Website', what:{ pt:'NewTech', en:'NewTech' },                                                       own:false, url:'https://ntagencia360.com.br',       shot:'ntagencia360' },
+    { name:'Instituto Itamaraty', kind:'Website',    kindEn:'Website', what:{ pt:'', en:'' },                                                                     own:false, url:'https://institutoitamaraty.com.br', shot:'institutoitamaraty' },
+    { name:'Maximus Solutions',   kind:'Website',    kindEn:'Website', what:{ pt:'', en:'' },                                                                     own:false, url:'https://maximussolutions.app',      shot:'maximus' },
+    { name:'Campanha 360',        kind:'Website',    kindEn:'Website', what:{ pt:'', en:'' },                                                                     own:false, url:'https://campanha360.com.br',        shot:'campanha360' },
+    { name:'Faith On',            kind:'Website',    kindEn:'Website', what:{ pt:'', en:'' },                                                                     own:false, url:'https://faithon.ai',                shot:'faithon' },
+    { name:'Zero Red',            kind:'Website',    kindEn:'Website', what:{ pt:'', en:'' },                                                                     own:false, url:'https://zerored.club',              shot:'zerored' }
   ];
 
   /* =========================================================
@@ -271,7 +320,7 @@
   function shotHTML(item) {
     return '<div class="card__shot">' +
              '<div class="card__blank"><b>' + item.name + '</b>' +
-             '<span>imagem em breve</span></div>' +
+             '<span>' + T.soon + '</span></div>' +
            '</div>';
   }
 
@@ -289,20 +338,20 @@
         card.rel = 'noopener';
       }
 
-      var what = item.what
-        ? '<p class="card__what">' + item.what + '</p>'
-        : '<p class="card__what">' + (item.own ? 'Produto próprio da Simplix' : 'Projeto para cliente') + '</p>';
+      var desc = item.what[LANG];
+      var what = '<p class="card__what">' +
+        (desc || (item.own ? T.own : T.forClient)) + '</p>';
 
       var foot = item.url
         ? '<span class="dot"></span><span class="card__link">' + item.url.replace('https://', '') + '</span>'
-        : '<span class="dot"></span><span>' + (item.own ? 'Em operação' : 'Em operação para cliente') + '</span>';
+        : '<span class="dot"></span><span>' + (item.own ? T.live : T.liveClient) + '</span>';
 
       card.innerHTML =
         shotHTML(item) +
         '<div class="card__body">' +
           '<div class="card__top">' +
             '<h3 class="card__name">' + item.name + '</h3>' +
-            '<span class="card__kind">' + item.kind + '</span>' +
+            '<span class="card__kind">' + (LANG === 'en' ? item.kindEn : item.kind) + '</span>' +
           '</div>' +
           what +
           '<div class="card__foot">' + foot + '</div>' +
@@ -320,7 +369,7 @@
       var img = document.createElement('img');
       var at = 0;
 
-      img.alt = 'Tela de ' + item.name;
+      img.alt = T.shotAlt + item.name;
       img.loading = 'lazy';
       img.decoding = 'async';
       // Nao esconder a <img>: loading="lazy" so baixa o que esta
@@ -331,13 +380,13 @@
       });
       img.addEventListener('error', function () {
         at += 1;
-        if (at < exts.length) { img.src = 'prints/' + item.shot + exts[at]; return; }
+        if (at < exts.length) { img.src = BASE + 'prints/' + item.shot + exts[at]; return; }
         // nenhuma extensão existe: a placa fica e a <img> sai do documento
         img.remove();
       });
 
       slot.insertBefore(img, blank);
-      img.src = 'prints/' + item.shot + exts[0];
+      img.src = BASE + 'prints/' + item.shot + exts[0];
     });
 
     // filtros
@@ -403,10 +452,10 @@
     var originalLabel = label ? label.textContent : '';
 
     var MSG = {
-      'f-nome':  'Diz como a gente te chama.',
-      'f-email': 'Precisamos de um e-mail válido para responder.',
-      'f-linha': 'Selecione uma opção, mesmo que seja "ainda não sei".',
-      'f-msg':   'Duas linhas já bastam: o que precisa existir.'
+      'f-nome':  T.errName,
+      'f-email': T.errEmail,
+      'f-linha': T.errPick,
+      'f-msg':   T.errMsg
     };
 
     function fieldOf(input) { return input.closest('.field'); }
@@ -417,7 +466,7 @@
       var err = $('.field__err', wrap);
       var ok = input.checkValidity() && input.value.trim() !== '';
       wrap.classList.toggle('has-err', !ok);
-      if (err) { err.textContent = ok ? '' : (MSG[input.id] || 'Campo obrigatório.'); }
+      if (err) { err.textContent = ok ? '' : (MSG[input.id] || T.errRequired); }
       input.setAttribute('aria-invalid', ok ? 'false' : 'true');
       return ok;
     }
@@ -446,7 +495,7 @@
 
       if (!allOk) {
         e.preventDefault();
-        statusEl.textContent = 'Faltou preencher um campo.';
+        statusEl.textContent = T.missing;
         statusEl.className = 'form__status is-bad';
         if (first) { first.focus(); }
         return;
@@ -456,7 +505,7 @@
       e.preventDefault();
 
       submitBtn.disabled = true;
-      if (label) { label.textContent = 'Enviando…'; }
+      if (label) { label.textContent = T.sending; }
       statusEl.textContent = '';
       statusEl.className = 'form__status';
 
@@ -472,16 +521,16 @@
           var ok = data && (data.success === true || data.success === 'true');
           if (!ok) { throw new Error('recusado'); }
           form.reset();
-          statusEl.textContent = 'Recebido. Respondemos de contato@simplix.digital.';
+          statusEl.textContent = T.ok;
           statusEl.className = 'form__status is-ok';
-          if (label) { label.textContent = 'Enviado'; }
+          if (label) { label.textContent = T.sent; }
           window.setTimeout(function () {
-            if (label && label.textContent === 'Enviado') { label.textContent = originalLabel; }
+            if (label && label.textContent === T.sent) { label.textContent = originalLabel; }
             submitBtn.disabled = false;
           }, 4000);
         })
         .catch(function () {
-          fail('Não consegui enviar. Escreva direto para contato@simplix.digital.');
+          fail(T.failed);
         });
     });
   }

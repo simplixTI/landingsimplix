@@ -119,6 +119,17 @@ html{ scrollbar-color:var(--slate) var(--bg); scrollbar-width:thin; }
   padding-block:.9rem;
 }
 .nav__links{ margin-left:auto; display:flex; gap:var(--s-3); }
+
+/* troca de idioma: páginas separadas, não um botão que reescreve texto */
+.lang{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:38px; min-height:38px; padding:.3rem .55rem;
+  border:1px solid var(--line-2); border-radius:99px;
+  font-family:var(--ff-display); font-weight:600; font-size:var(--fs-micro);
+  letter-spacing:.04em; color:var(--muted); text-decoration:none;
+  transition:color .25s var(--ease), border-color .25s var(--ease);
+}
+.lang:hover{ color:var(--text); border-color:var(--accent-2); }
 .nav__links a{
   position:relative; padding:.35rem 0;
   font-family:var(--ff-body); font-weight:500; font-size:var(--fs-label);
@@ -139,6 +150,7 @@ html{ scrollbar-color:var(--slate) var(--bg); scrollbar-width:thin; }
   .nav__links a{ font-size:var(--fs-micro); }
   .nav__links a[href="#sap"]{ display:none; }
   .brand__mark{ width:88px; height:25px; }
+  .lang{ min-width:34px; min-height:34px; padding:.25rem .45rem; }
 }
 @media (max-width:420px){ .nav__links a[href="#trabalhos"]{ display:none; } }
 

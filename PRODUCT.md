@@ -61,7 +61,7 @@ Visitors arrive cold, mostly by link or referral, often on mobile. They are comp
 - Name: **Simplix**.
 - A Simplix logo exists and the user will supply the file; the build reserves a marked slot for it at `assets/` and uses a typographic lockup until then.
 - Binding visual reference volunteered by the user: **ntagencia360.com.br** — specifically its quality of constant, living motion. The user's words: "simples porém com movimento, parecendo viva o tempo todo."
-- Language: Brazilian Portuguese.
+- Languages: **Brazilian Portuguese and English**, as two separately rendered pages (`/` and `/en/`) linked by `hreflang`, not a JavaScript string swap. The user asked for English because the audience includes investors and partners who may not read Portuguese. Both pages must stay in sync when copy changes.
 
 ## Evidence on Hand
 
