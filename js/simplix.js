@@ -1,6 +1,6 @@
 /* ============================================================
    SIMPLIX — Painel de Partidas
-   Motor split-flap + trilho + reveals. Zero dependências.
+   Motor split-flap + trilho + formulário. Zero dependências.
    ============================================================ */
 (function () {
   'use strict';
@@ -9,24 +9,26 @@
 
   /* ---------------------------------------------------------
      DADOS — somente fatos informados pela Simplix.
-     Nenhum número, cliente ou data foi inventado.
+
+     `own` separa o que é produto próprio do que foi construído
+     PARA cliente. A página não pode afirmar posse do que não é
+     dela: sete sites e o ERP são trabalho para terceiros.
+
+     `what` vazio é proposital: para esses sites a Simplix
+     informou o endereço, não a descrição. Nada é inventado.
      --------------------------------------------------------- */
   var PRODUCTS = [
-    { code:'SPX 01', name:'BeMyGuest',           flap:'BEMYGUEST',   line:'Aplicativo', what:'Gestão de porta de evento',   url:null,                            shot:'bemyguest' },
-    { code:'SPX 02', name:'Gamma',               flap:'GAMMA',       line:'Aplicativo', what:'Mobilidade aquática',         url:null,                            shot:'gamma' },
-    { code:'SPX 03', name:'RastaHale',           flap:'RASTAHALE',   line:'Aplicativo', what:'Streaming de aulas de luta',  url:null,                            shot:'rastahale' },
-    { code:'SPX 04', name:'ERP de RH',           flap:'DHARMA ERP',  line:'SaaS',       what:'Plataforma de RH para a Dharma AI', url:null,                      shot:'dharma-erp' },
-    // Para os sites abaixo a Simplix informou o endereço, não a descrição.
-    // `what` fica vazio de propósito: nome + domínio reais bastam, e nada
-    // sobre o que cada um faz é inventado aqui. Mande uma linha por site
-    // que eu preencho.
-    { code:'SPX 05', name:'4uTech',              flap:'4UTECH',      line:'Website',    what:'',                            url:'https://4utech.com.br',          shot:'4utech' },
-    { code:'SPX 06', name:'NT Agência 360',      flap:'NT 360',      line:'Website',    what:'NewTech',                     url:'https://ntagencia360.com.br',    shot:'ntagencia360' },
-    { code:'SPX 07', name:'Instituto Itamaraty', flap:'ITAMARATY',   line:'Website',    what:'',                            url:'https://institutoitamaraty.com.br', shot:'institutoitamaraty' },
-    { code:'SPX 08', name:'Maximus Solutions',   flap:'MAXIMUS',     line:'Website',    what:'',                            url:'https://maximussolutions.app',   shot:'maximus' },
-    { code:'SPX 09', name:'Campanha 360',        flap:'CAMPANHA',    line:'Website',    what:'',                            url:'https://campanha360.com.br',     shot:'campanha360' },
-    { code:'SPX 10', name:'Faith On',            flap:'FAITHON.AI',  line:'Website',    what:'',                            url:'https://faithon.ai',             shot:'faithon' },
-    { code:'SPX 11', name:'Zero Red',            flap:'ZERO RED',    line:'Website',    what:'',                            url:'https://zerored.club',           shot:'zerored' }
+    { code:'SPX 01', name:'BeMyGuest',           flap:'BEMYGUEST',  line:'Aplicativo', what:'Gestão de porta de evento',          own:true,  url:null,                                shot:'bemyguest' },
+    { code:'SPX 02', name:'Gamma',               flap:'GAMMA',      line:'Aplicativo', what:'Mobilidade aquática',                own:true,  url:null,                                shot:'gamma' },
+    { code:'SPX 03', name:'RastaHale',           flap:'RASTAHALE',  line:'Aplicativo', what:'Streaming de aulas de luta',         own:true,  url:null,                                shot:'rastahale' },
+    { code:'SPX 04', name:'ERP de RH',           flap:'DHARMA ERP', line:'SaaS',       what:'Plataforma de RH para a Dharma AI',  own:false, url:null,                                shot:'dharma-erp' },
+    { code:'SPX 05', name:'4uTech',              flap:'4UTECH',     line:'Website',    what:'',                                   own:false, url:'https://4utech.com.br',             shot:'4utech' },
+    { code:'SPX 06', name:'NT Agência 360',      flap:'NT 360',     line:'Website',    what:'NewTech',                            own:false, url:'https://ntagencia360.com.br',       shot:'ntagencia360' },
+    { code:'SPX 07', name:'Instituto Itamaraty', flap:'ITAMARATY',  line:'Website',    what:'',                                   own:false, url:'https://institutoitamaraty.com.br', shot:'institutoitamaraty' },
+    { code:'SPX 08', name:'Maximus Solutions',   flap:'MAXIMUS',    line:'Website',    what:'',                                   own:false, url:'https://maximussolutions.app',      shot:'maximus' },
+    { code:'SPX 09', name:'Campanha 360',        flap:'CAMPANHA',   line:'Website',    what:'',                                   own:false, url:'https://campanha360.com.br',        shot:'campanha360' },
+    { code:'SPX 10', name:'Faith On',            flap:'FAITHON.AI', line:'Website',    what:'',                                   own:false, url:'https://faithon.ai',                shot:'faithon' },
+    { code:'SPX 11', name:'Zero Red',            flap:'ZERO RED',   line:'Website',    what:'',                                   own:false, url:'https://zerored.club',              shot:'zerored' }
   ];
 
   var $  = function (s, r) { return (r || document).querySelector(s); };
@@ -34,13 +36,18 @@
 
   /* =========================================================
      1. MOTOR SPLIT-FLAP
-     Cada célula é uma folha real: metade de cima e metade de
-     baixo, com duas abas que giram na dobradiça.
+     Cada célula é uma folha real: metade de cima, metade de
+     baixo, e duas abas que giram na dobradiça.
      ========================================================= */
+  // Nenhum rótulo do quadro usa acento, então o tambor fica curto e a
+  // folha assenta rápido. Números e palavras têm tambores próprios.
   var CHARS = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-/';
+  var ALPHA = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  var NUMS  = ' 0123456789';
 
-  function Cell(el) {
+  function Cell(el, charset) {
     this.el = el;
+    this.charset = charset || CHARS;
     this.current = ' ';
     this.timer = null;
 
@@ -89,20 +96,23 @@
     }, 110);
   };
 
-  Cell.prototype.to = function (target, onDone) {
+  Cell.prototype.to = function (target) {
     window.clearTimeout(this.timer);
     target = target.toUpperCase();
-    if (CHARS.indexOf(target) === -1) { target = ' '; }
+    var set = this.charset;
+    if (set.indexOf(target) === -1) { set = CHARS; this.charset = CHARS; }
+    if (set.indexOf(target) === -1) { target = ' '; }
 
-    if (reduced) { this.paint(target); if (onDone) { onDone(); } return; }
-    if (target === this.current) { if (onDone) { onDone(); } return; }
+    if (reduced) { this.paint(target); return; }
+    if (target === this.current) { return; }
 
     var self = this;
     var run = function () {
-      var i = CHARS.indexOf(self.current);
-      var n = CHARS.charAt((i + 1) % CHARS.length);
+      var cs = self.charset;
+      var i = cs.indexOf(self.current);
+      var n = cs.charAt((i + 1) % cs.length);
       self.step(n);
-      if (n === target) { if (onDone) { onDone(); } return; }
+      if (n === target) { return; }
       self.timer = window.setTimeout(run, 42 + Math.random() * 14);
     };
     run();
@@ -110,33 +120,46 @@
 
   Cell.prototype.destroy = function () { window.clearTimeout(this.timer); };
 
-  function Board(host, size) {
+  function Board(host, size, cls, charset) {
     this.cells = [];
+    this.timers = [];
     host.innerHTML = '';
     for (var i = 0; i < size; i++) {
       var el = document.createElement('span');
-      el.className = 'cell';
+      el.className = 'cell' + (cls ? ' ' + cls : '');
       host.appendChild(el);
-      this.cells.push(new Cell(el));
+      this.cells.push(new Cell(el, charset));
     }
   }
 
-  Board.prototype.show = function (text) {
+  Board.prototype.show = function (text, stepDelay) {
     text = (text || '').toUpperCase();
-    // centraliza a palavra no quadro, como numa linha de verdade
-    var pad = Math.max(0, Math.floor((this.cells.length - text.length) / 2));
-    var padded = new Array(pad + 1).join(' ') + text;
+    var delay = stepDelay === undefined ? 48 : stepDelay;
+    var self = this;
+
+    this.timers.forEach(window.clearTimeout);
+    this.timers = [];
+
+    // quadros de verdade são alinhados à esquerda
     for (var i = 0; i < this.cells.length; i++) {
-      // atraso por coluna: o estalo corre da esquerda para a direita
       (function (cell, ch, idx) {
-        window.setTimeout(function () { cell.to(ch); }, reduced ? 0 : idx * 48);
-      })(this.cells[i], padded.charAt(i) || ' ', i);
+        if (reduced || !delay) { cell.to(ch); return; }
+        self.timers.push(window.setTimeout(function () { cell.to(ch); }, idx * delay));
+      })(this.cells[i], text.charAt(i) || ' ', i);
     }
   };
 
   Board.prototype.destroy = function () {
+    this.timers.forEach(window.clearTimeout);
     this.cells.forEach(function (c) { c.destroy(); });
   };
+
+  /* Uma linha de flaps do tamanho exato do texto. Visual: o leitor de
+     tela recebe o texto por um irmão .sr-only, nunca pelas células. */
+  function flapline(host, text, cls, charset) {
+    var b = new Board(host, text.length, cls || 'cell--xs', charset);
+    return { board: b, text: text, played: false };
+  }
 
   /* =========================================================
      2. O QUADRO DO HERO — nunca para
@@ -146,9 +169,9 @@
   var heroLine = $('#heroLine');
 
   if (heroHost) {
-    // 10 colunas: o maior rótulo do quadro tem 10 caracteres, então nenhuma
-    // coluna é desperdiçada e cada letra fica o maior possível no celular.
+    // 10 colunas: o maior rótulo do quadro tem 10 caracteres.
     var SLOTS = 10;
+    heroHost.style.setProperty('--slots', SLOTS);
     var board = new Board(heroHost, SLOTS);
     var idx = 0;
     var cycleTimer = null;
@@ -157,7 +180,7 @@
     function render(i) {
       var p = PRODUCTS[i];
       board.show(p.flap);
-      if (heroDesc) { heroDesc.textContent = p.what.toLowerCase(); }
+      if (heroDesc) { heroDesc.textContent = p.what ? p.what.toLowerCase() : (p.url ? p.url.replace('https://', '') : ''); }
       if (heroLine) { heroLine.textContent = p.line.toLowerCase(); }
     }
 
@@ -176,7 +199,6 @@
     render(0);
     if (!reduced) { schedule(); }
 
-    // pausa quando o quadro sai da tela ou a aba perde o foco
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
         visible = entries[0].isIntersecting;
@@ -205,14 +227,23 @@
 
   /* =========================================================
      4. TABELA DE PARTIDAS + PORTÃO
+     A coluna SITUAÇÃO é feita de flaps: o motor carrega a
+     tabela de prova, não só o hero.
      ========================================================= */
   var rowsHost = $('#depRows');
+  var statusLines = [];
+
   if (rowsHost) {
-    // a tag de imagem nasce no JS, só quando existe um print de verdade:
-    // nenhum <img> sem src chega a ser servido
     var gateScreen = $('#gateScreen');
     var gateShot = null;
     var gateBlank = $('#gateBlank');
+    var gateWord  = $('#gateBlankWord');
+    var gateName  = $('#gateName');
+    var gateFlapHost = $('#gateFlap');
+    var gateDesc  = $('#gateDesc');
+    var gateLink  = $('#gateLink');
+    var gateToken = 0;
+    var gateFlap = null;
 
     function ensureShot() {
       if (gateShot) { return gateShot; }
@@ -222,16 +253,10 @@
       gateScreen.insertBefore(gateShot, gateBlank);
       return gateShot;
     }
-    var gateWord  = $('#gateBlankWord');
-    var gateName  = $('#gateName');
-    var gateDesc  = $('#gateDesc');
-    var gateLink  = $('#gateLink');
-    var gateToken = 0;
 
     PRODUCTS.forEach(function (p, i) {
       var li = document.createElement('li');
-      var tag = p.url ? 'a' : 'button';
-      var row = document.createElement(tag);
+      var row = document.createElement(p.url ? 'a' : 'button');
       row.className = 'dep__row';
       if (p.url) {
         row.href = p.url;
@@ -243,10 +268,10 @@
 
       var dest = p.url
         ? '<span class="dep__dest">' + p.url.replace('https://', '') + '</span>'
-        : '<span class="dep__dest dep__dest--none">aplicativo próprio</span>';
+        : '<span class="dep__dest dep__dest--none">' + (p.own ? 'aplicativo próprio' : 'plataforma de cliente') + '</span>';
 
-      var status = p.url ? 'No ar' : 'Em operação';
-
+      // vocabulário curto, como num quadro de verdade
+      var status = p.url ? 'NO AR' : 'ATIVO';
       var what = p.what ? '<span class="dep__what">' + p.what + '</span>' : '';
 
       row.innerHTML =
@@ -254,7 +279,12 @@
         '<span class="dep__name">' + p.name + what + '</span>' +
         '<span class="dep__line">' + p.line + '</span>' +
         dest +
-        '<span class="dep__status"><span class="lamp"></span>' + status + '</span>';
+        '<span class="dep__status"><span class="lamp"></span>' +
+          '<span class="sr-only">' + (p.url ? 'No ar' : 'Em operação') + '</span>' +
+          '<span class="flapline" aria-hidden="true"></span>' +
+        '</span>';
+
+      statusLines.push(flapline($('.flapline', row), status, 'cell--xs', ALPHA));
 
       var select = function () {
         $$('.dep__row', rowsHost).forEach(function (r) { r.classList.remove('is-active'); });
@@ -263,6 +293,21 @@
       };
       row.addEventListener('mouseenter', select);
       row.addEventListener('focus', select);
+
+      // os quatro aplicativos não têm endereço público: o clique leva o
+      // visitante ao portão em vez de não fazer nada
+      if (!p.url) {
+        row.addEventListener('click', function () {
+          select();
+          var gate = $('#gate');
+          if (gate) {
+            gate.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+            gate.classList.remove('is-struck');
+            void gate.offsetWidth;
+            gate.classList.add('is-struck');
+          }
+        });
+      }
 
       li.appendChild(row);
       rowsHost.appendChild(li);
@@ -273,6 +318,12 @@
       gateName.textContent = p.name;
       gateDesc.textContent = p.what || (p.url ? p.url.replace('https://', '') : p.line);
       gateWord.textContent = p.flap;
+      if (gateFlapHost) {
+        // remonta no tamanho exato do rótulo: sem folhas vazias sobrando
+        if (gateFlap && gateFlap.cells.length !== p.flap.length) { gateFlap.destroy(); gateFlap = null; }
+        if (!gateFlap) { gateFlap = new Board(gateFlapHost, p.flap.length, 'cell--sm'); }
+        gateFlap.show(p.flap, 26);
+      }
 
       if (p.url) {
         gateLink.href = p.url;
@@ -282,15 +333,15 @@
         gateLink.hidden = true;
       }
 
-      // tenta o print em qualquer extensão; se nenhuma existir, cai no
-      // fallback tipográfico sem quebrar a página
+      // tenta o print em qualquer extensão; sem nenhum, cai no fallback
+      // tipográfico sem quebrar a página
       var exts = ['.png', '.jpg', '.jpeg', '.webp'];
       var token = ++gateToken;
 
       (function tryExt(i) {
         if (i >= exts.length) {
           if (token !== gateToken) { return; }
-          if (gateShot) { gateShot.hidden = true; gateShot.removeAttribute('src'); }
+          if (gateShot) { gateShot.hidden = true; gateShot.removeAttribute('src'); gateShot.alt = ''; }
           gateBlank.style.display = '';
           return;
         }
@@ -314,25 +365,23 @@
     // o portão, então o print acompanha a rolagem
     var touchQuery = window.matchMedia('(max-width: 1059px)');
     if ('IntersectionObserver' in window) {
-      var pickRow = function (entries) {
+      var centreIo = new IntersectionObserver(function (entries) {
         if (!touchQuery.matches) { return; }
         entries.forEach(function (e) {
           if (!e.isIntersecting) { return; }
-          var row = e.target;
-          var i = $$('.dep__row', rowsHost).indexOf(row);
+          var i = $$('.dep__row', rowsHost).indexOf(e.target);
           if (i < 0) { return; }
           $$('.dep__row', rowsHost).forEach(function (r) { r.classList.remove('is-active'); });
-          row.classList.add('is-active');
+          e.target.classList.add('is-active');
           showGate(PRODUCTS[i]);
         });
-      };
-      var centreIo = new IntersectionObserver(pickRow, { rootMargin: '-45% 0px -45% 0px' });
+      }, { rootMargin: '-45% 0px -45% 0px' });
       $$('.dep__row', rowsHost).forEach(function (r) { centreIo.observe(r); });
     }
   }
 
   /* =========================================================
-     5. FAIXA DE ANOS — 2012 até hoje, sem inventar nada
+     5. FAIXA DE ANOS — 2012 até hoje
      ========================================================= */
   var stripYears = $('#stripYears');
   if (stripYears) {
@@ -346,12 +395,37 @@
   }
 
   /* =========================================================
-     6. REVEALS + CONTADORES
+     6. MANIFESTO EM FLAPS
      ========================================================= */
-  var revealTargets = $$('.sec__head, .sec__h2, .sec__sub, .route__p, .strip, .manifest__row, .form, .gate');
+  var manifestLines = [];
+  $$('#manifestRow dd[data-flap]').forEach(function (dd) {
+    var text = dd.getAttribute('data-flap');
+    var sr = document.createElement('span');
+    sr.className = 'sr-only';
+    sr.textContent = text;
+    var host = document.createElement('span');
+    host.className = 'flapline';
+    host.setAttribute('aria-hidden', 'true');
+    dd.appendChild(sr);
+    dd.appendChild(host);
+    manifestLines.push(flapline(host, text, 'cell--sm', NUMS));
+  });
+
+  /* =========================================================
+     7. REVEALS
+     ========================================================= */
+  var revealTargets = $$('.sec__head, .sec__h2, .sec__sub, .route__p, .strip, .manifest__row, .manifest__pending, .manifest__note, .form, .gate');
   revealTargets.forEach(function (el) { el.classList.add('reveal'); });
 
   function markIn(el) { el.classList.add('is-in'); }
+
+  function playLines(lines, stagger) {
+    lines.forEach(function (l, i) {
+      if (l.played) { return; }
+      l.played = true;
+      window.setTimeout(function () { l.board.show(l.text, 30); }, reduced ? 0 : i * stagger);
+    });
+  }
 
   if ('IntersectionObserver' in window && !reduced) {
     var io = new IntersectionObserver(function (entries, obs) {
@@ -361,15 +435,20 @@
         obs.unobserve(e.target);
       });
     }, { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
-
     revealTargets.forEach(function (el) { io.observe(el); });
 
-    // linhas da tabela entram escalonadas, como o quadro virando
+    // a cascata de estalos desce a tabela conforme ela entra
     var rowIo = new IntersectionObserver(function (entries, obs) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) { return; }
-        var i = $$('.dep__row').indexOf(e.target);
+        var all = $$('.dep__row');
+        var i = all.indexOf(e.target);
         window.setTimeout(function () { markIn(e.target); }, Math.max(0, i % 6) * 65);
+        var line = statusLines[i];
+        if (line && !line.played) {
+          line.played = true;
+          window.setTimeout(function () { line.board.show(line.text, 34); }, 220 + (i % 6) * 90);
+        }
         obs.unobserve(e.target);
       });
     }, { threshold: 0.1 });
@@ -389,7 +468,7 @@
     var mIo = new IntersectionObserver(function (entries, obs) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) { return; }
-        countUp();
+        playLines(manifestLines, 130);
         obs.unobserve(e.target);
       });
     }, { threshold: 0.4 });
@@ -398,29 +477,12 @@
   } else {
     revealTargets.forEach(markIn);
     $$('.dep__row, .year').forEach(markIn);
+    playLines(statusLines, 0);
+    playLines(manifestLines, 0);
   }
-
-  function countUp() {
-    $$('#manifestRow dd').forEach(function (dd) {
-      if (dd.getAttribute('data-plain')) { return; }
-      var target = parseInt(dd.getAttribute('data-count'), 10);
-      if (reduced || !target) { dd.textContent = target; return; }
-      var start = null;
-      var dur = 900;
-      var frame = function (t) {
-        if (start === null) { start = t; }
-        var k = Math.min(1, (t - start) / dur);
-        var eased = 1 - Math.pow(1 - k, 3);
-        dd.textContent = Math.round(target * eased);
-        if (k < 1) { window.requestAnimationFrame(frame); }
-      };
-      window.requestAnimationFrame(frame);
-    });
-  }
-  if (reduced) { countUp(); }
 
   /* =========================================================
-     7. TRILHO + MASTHEAD — um rAF só para toda a página
+     8. TRILHO + MASTHEAD — um rAF só para toda a página
      ========================================================= */
   var railFill = $('#railFill');
   var ticks = $$('.rail__ticks li');
@@ -454,7 +516,7 @@
   onScroll();
 
   /* =========================================================
-     8. FORMULÁRIO — validação com erro ao lado do campo
+     9. FORMULÁRIO
      ========================================================= */
   var form = $('#form');
   if (form) {
@@ -490,6 +552,14 @@
       });
     });
 
+    function fail(msg) {
+      statusEl.textContent = msg;
+      statusEl.className = 'form__status is-bad';
+      if (label) { label.textContent = originalLabel; }
+      submitBtn.disabled = false;
+      form.classList.remove('is-sending');
+    }
+
     form.addEventListener('submit', function (e) {
       var fields = $$('input[required], select[required], textarea[required]', form);
       var allOk = true;
@@ -506,7 +576,6 @@
         return;
       }
 
-      // envio sem sair da página; se o fetch falhar, o POST normal assume
       if (!window.fetch) { return; }
       e.preventDefault();
 
@@ -521,25 +590,27 @@
         headers: { 'Accept': 'application/json' },
         body: new FormData(form)
       })
-        .then(function (r) { if (!r.ok) { throw new Error('http ' + r.status); } return r.json(); })
-        .then(function () {
+        .then(function (r) { return r.json().catch(function () { return null; }); })
+        .then(function (data) {
+          // o FormSubmit responde 200 mesmo quando recusa o envio: o que
+          // vale é o campo `success` do corpo, não o status HTTP
+          var ok = data && (data.success === true || data.success === 'true');
+          if (!ok) {
+            var why = (data && data.message) ? String(data.message) : '';
+            throw new Error(why || 'envio recusado');
+          }
           form.reset();
           statusEl.textContent = 'Ordem recebida. Respondemos de contato@simplix.digital.';
           statusEl.className = 'form__status is-ok';
           if (label) { label.textContent = 'Enviado'; }
-        })
-        .catch(function () {
-          statusEl.textContent = 'Não consegui enviar. Escreva direto para contato@simplix.digital.';
-          statusEl.className = 'form__status is-bad';
-          if (label) { label.textContent = originalLabel; }
-          submitBtn.disabled = false;
-        })
-        .then(function () {
           form.classList.remove('is-sending');
           window.setTimeout(function () {
             if (label && label.textContent === 'Enviado') { label.textContent = originalLabel; }
             submitBtn.disabled = false;
           }, 4000);
+        })
+        .catch(function () {
+          fail('Não consegui enviar. Escreva direto para contato@simplix.digital.');
         });
     });
   }
