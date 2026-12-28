@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simplix — Consultoria SAP e produtos digitais que já estão no ar</title>
+<meta name="description" content="Consultoria SAP desde 2012. Três aplicativos, sete sites e um SaaS construídos e operando. A Simplix não promete entrega: mostra o quadro do que já embarcou.">
+<meta name="theme-color" content="#0A1319">
+<meta property="og:title" content="Simplix — o que já está no ar">
+<meta property="og:description" content="Consultoria SAP desde 2012, mais aplicativos, sites e SaaS próprios em operação.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/simplix.css">
+<script>document.documentElement.className += " js";</script>
+</head>
+<body>
+
+<a class="skip" href="#partidas">Ir direto para o quadro de produtos</a>
+
+<!-- trilho contínuo: atravessa a página inteira -->
+<div class="rail" aria-hidden="true">
+  <div class="rail__line"><div class="rail__fill" id="railFill"></div></div>
+  <ol class="rail__ticks">
+    <li data-target="quadro"><span>QUADRO</span></li>
+    <li data-target="partidas"><span>PARTIDAS</span></li>
+    <li data-target="sap"><span>SAP 2012</span></li>
+    <li data-target="manifesto"><span>MANIFESTO</span></li>
+    <li data-target="embarque"><span>EMBARQUE</span></li>
+  </ol>
+</div>
+
+<header class="masthead" id="masthead">
+  <a class="brand" href="#quadro" aria-label="Simplix — início">
+    <span class="brand__mark" role="img" aria-label="Simplix"></span>
+  </a>
+  <nav class="masthead__nav" aria-label="Seções">
+    <a href="#partidas">Produtos</a>
+    <a href="#sap">SAP</a>
+    <a href="#manifesto">A casa</a>
+  </nav>
+  <a class="btn btn--primary btn--sm" href="#embarque">Começar um projeto</a>
+</header>
+
+<main>
+
+<!-- 1. o quadro -->
+<section class="board" id="quadro">
+  <div class="board__frame">
+
+    <div class="board__head">
+      <span class="board__title">Quadro de partidas</span>
+      <span class="board__sep" aria-hidden="true"></span>
+      <span class="board__clock"><time id="clock" datetime="">--:--:--</time></span>
+    </div>
+
+    <h1 class="board__h1">
+      <span class="sr-only">Simplix: nada aqui é promessa, é tudo o que já está no ar.</span>
+      <span class="board__word" id="heroWord" aria-hidden="true"></span>
+    </h1>
+
+    <p class="board__now" aria-hidden="true">
+      <span class="lamp lamp--live"></span>
+      <span id="heroDesc">gestão de porta de evento</span>
+      <span class="board__now-sep">/</span>
+      <span id="heroLine">aplicativo</span>
+    </p>
+
+    <p class="board__lede">
+      Nada aqui é promessa. É tudo o que já está no ar.<br>
+      Consultoria <b>SAP desde 2012</b> — e onze produtos próprios construídos e operando.
+    </p>
+
+    <div class="board__actions">
+      <a class="btn btn--primary" href="#embarque">Começar um projeto</a>
+      <a class="btn btn--ghost" href="#partidas">Ver o quadro completo</a>
+    </div>
+
+    <div class="fixedrow">
+      <span class="fixedrow__code">SPX 2012</span>
+      <span class="fixedrow__name">Consultoria SAP</span>
+      <span class="fixedrow__note">a rota mais longa do quadro — ininterrupta</span>
+      <span class="fixedrow__status"><span class="lamp lamp--route"></span>Em rota</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- 2. partidas -->
+<section class="departures" id="partidas">
+  <div class="shell">
+    <header class="sec__head">
+      <h2 class="sec__h2">Onze produtos.<br>Todos construídos aqui, todos em operação.</h2>
+      <p class="sec__sub">Aplicativos, sites e SaaS que a Simplix projetou, escreveu e mantém. Os endereços são públicos: confere.</p>
+    </header>
+
+    <div class="dep">
+      <div class="dep__table">
+        <div class="dep__thead" aria-hidden="true">
+          <span>Voo</span>
+          <span>Produto</span>
+          <span>Linha</span>
+          <span>Destino</span>
+          <span>Situação</span>
+        </div>
+        <ul class="dep__rows" id="depRows"></ul>
+      </div>
+
+      <aside class="gate" id="gate" aria-live="polite">
+        <div class="gate__screen" id="gateScreen">
+          <div class="gate__blank" id="gateBlank">
+            <span class="gate__blank-word" id="gateBlankWord">BEMYGUEST</span>
+            <span class="gate__blank-note">imagem ainda não embarcada</span>
+          </div>
+        </div>
+        <div class="gate__meta">
+          <strong id="gateName">BeMyGuest</strong>
+          <span id="gateDesc">Gestão de porta de evento</span>
+          <a id="gateLink" class="gate__link" href="#" hidden target="_blank" rel="noopener">Abrir destino</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 3. SAP -->
+<section class="route" id="sap">
+  <div class="shell">
+    <div class="route__grid">
+      <div class="route__body">
+        <h2 class="sec__h2">A rota que não sai do quadro.</h2>
+        <p class="route__p">Desde <b>2012</b> a Simplix faz consultoria SAP. É a linha mais antiga da casa e a razão de todo o resto funcionar.</p>
+        <p class="route__p">A disciplina que se aprende em ambiente SAP — escopo que não escorrega, integração que não quebra, dado íntegro, mudança entrando sem parar a operação — é exatamente a mesma que a gente leva para cada aplicativo e cada sistema que constrói. Não são dois negócios. É a mesma engenharia, vista de dois lados.</p>
+        <p class="route__p route__p--quiet">É por isso que os onze produtos do quadro acima existem: foram construídos por quem já era responsável por sistema que não pode cair.</p>
+      </div>
+      <div class="route__strip" aria-hidden="true">
+        <div class="strip">
+          <span class="strip__label">Operação contínua</span>
+          <div class="strip__years" id="stripYears"></div>
+          <span class="strip__now">hoje</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. manifesto -->
+<section class="manifest" id="manifesto">
+  <div class="shell">
+    <h2 class="sec__h2 sec__h2--center">O manifesto de carga.</h2>
+    <!--
+      SIMPLIX: os números abaixo são SOMENTE os verificáveis a partir do que foi
+      informado (ano de início + contagem real do portfólio). Nada foi inventado.
+      Quando tiver os números reais de projetos / clientes / tamanho de time,
+      me mande que eu acrescento as colunas aqui.
+    -->
+    <dl class="manifest__row" id="manifestRow">
+      <div><dt>Consultoria SAP desde</dt><dd data-count="2012" data-plain="1">2012</dd></div>
+      <div><dt>Produtos próprios no ar</dt><dd data-count="11">0</dd></div>
+      <div><dt>Aplicativos</dt><dd data-count="3">0</dd></div>
+      <div><dt>Sites operando</dt><dd data-count="7">0</dd></div>
+      <div><dt>Plataformas SaaS</dt><dd data-count="1">0</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 5. embarque -->
+<section class="boarding" id="embarque">
+  <div class="shell shell--narrow">
+    <h2 class="sec__h2">Ordem de embarque.</h2>
+    <p class="sec__sub">Conta o que você precisa construir. A gente responde no mesmo endereço, por gente, não por robô.</p>
+
+    <form class="form" id="form" action="https://formsubmit.co/contato@simplix.digital" method="POST" novalidate>
+      <input type="hidden" name="_subject" value="Nova ordem de embarque — simplix">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="honey">
+
+      <div class="field">
+        <label for="f-nome">Nome</label>
+        <input id="f-nome" name="Nome" type="text" required autocomplete="name" placeholder="Como te chamamos">
+        <span class="field__err" data-err-for="f-nome"></span>
+      </div>
+
+      <div class="field">
+        <label for="f-email">E-mail</label>
+        <input id="f-email" name="E-mail" type="email" required autocomplete="email" placeholder="voce@empresa.com.br">
+        <span class="field__err" data-err-for="f-email"></span>
+      </div>
+
+      <div class="field">
+        <label for="f-empresa">Empresa <span class="field__opt">opcional</span></label>
+        <input id="f-empresa" name="Empresa" type="text" autocomplete="organization" placeholder="Nome da empresa">
+      </div>
+
+      <div class="field">
+        <label for="f-linha">O que você precisa</label>
+        <select id="f-linha" name="Linha" required>
+          <option value="">Escolha a linha</option>
+          <option>Consultoria SAP</option>
+          <option>Aplicativo mobile</option>
+          <option>Site ou plataforma web</option>
+          <option>Sistema interno / SaaS</option>
+          <option>Ainda não sei, quero conversar</option>
+        </select>
+        <span class="field__err" data-err-for="f-linha"></span>
+      </div>
+
+      <div class="field field--full">
+        <label for="f-msg">O projeto</label>
+        <textarea id="f-msg" name="Projeto" rows="4" required placeholder="Em duas linhas: o que precisa existir e para quando."></textarea>
+        <span class="field__err" data-err-for="f-msg"></span>
+      </div>
+
+      <div class="form__foot">
+        <button class="btn btn--primary btn--block" type="submit" id="submit">
+          <span class="btn__label">Enviar ordem de embarque</span>
+        </button>
+        <p class="form__note">Vai direto para <b>contato@simplix.digital</b>.</p>
+      </div>
+
+      <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="shell foot__in">
+    <span class="foot__mark" role="img" aria-label="Simplix"></span>
+    <p class="foot__line">Consultoria SAP desde 2012 · Aplicativos, sites e SaaS próprios</p>
+    <a class="foot__mail" href="mailto:contato@simplix.digital">contato@simplix.digital</a>
+  </div>
+</footer>
+
+<script src="js/simplix.js" defer></script>
+</body>
+</html>

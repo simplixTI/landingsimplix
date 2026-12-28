@@ -1,0 +1,19 @@
+Suba aqui os prints dos apps e sites.
+
+Nomeie exatamente assim (png ou jpg), que eu ligo sozinho na pagina:
+
+  bemyguest.png
+  gamma.png
+  rastahale.png
+  dharma-erp.png
+  4utech.png
+  ntagencia360.png
+  institutoitamaraty.png
+  maximus.png  (ou maximussolutions.png)
+  campanha360.png
+  faithon.png
+  zerored.png
+
+Proporcao ideal: 16:10 ou 4:3, largura minima 1200px.
+Print de app (celular): pode ser vertical, eu trato.
+Enquanto o arquivo nao existir, o card usa o fallback tipografico - a pagina nao quebra.
