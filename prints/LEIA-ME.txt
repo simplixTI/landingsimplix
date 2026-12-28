@@ -1,19 +1,22 @@
-Suba aqui os prints dos apps e sites.
+PRINTS DOS TRABALHOS
 
-Nomeie exatamente assim (png ou jpg), que eu ligo sozinho na pagina:
+Nomeie assim (png, jpg, jpeg ou webp) que a pagina liga sozinha:
 
-  bemyguest.png
-  gamma.png
-  rastahale.png
-  dharma-erp.png
-  4utech.png
-  ntagencia360.png
-  institutoitamaraty.png
-  maximus.png  (ou maximussolutions.png)
-  campanha360.png
-  faithon.png
-  zerored.png
+  bemyguest        gamma            rastahale
+  dharma-erp       4utech           ntagencia360
+  institutoitamaraty               maximus (ou maximussolutions)
+  campanha360      faithon          zerored
 
-Proporcao ideal: 16:10 ou 4:3, largura minima 1200px.
-Print de app (celular): pode ser vertical, eu trato.
-Enquanto o arquivo nao existir, o card usa o fallback tipografico - a pagina nao quebra.
+Faltando o arquivo, o card mostra a placa "imagem em breve".
+A pagina nao quebra.
+
+IMPORTANTE - tire a cromagem do navegador antes de subir.
+Os cinco prints que voce ja mandou vinham com a barra de enderecos
+e a SUA barra de favoritos pessoal visiveis. Eu aparei 74px do topo
+de cada um; os arquivos originais estao em prints/_originais/.
+
+Para capturar sem cromagem: F11 (tela cheia) antes do print, ou use
+a captura de pagina inteira do DevTools (Ctrl+Shift+P > "screenshot").
+
+Proporcao ideal 16:10, largura minima 1200px. O card corta pelo topo,
+entao enquadre a parte que voce quer mostrar no inicio da pagina.

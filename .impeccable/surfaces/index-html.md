@@ -11,35 +11,35 @@ related_targets: []
 
 ## Audience and job
 
-Founders looking for someone to build their digital product, and investors/partners assessing solidity. Job: decide in one scroll whether Simplix actually ships. Action: the contact form, posting to contato@simplix.digital.
+Founders looking for someone to build their digital product, and investors/partners assessing solidity. Job: decide in one scroll whether Simplix can build and run real software. Action: the contact form, posting to contato@simplix.digital.
 
 ## Proof available
 
-Three named apps, seven live domains, one named SaaS client, SAP since 2012. Logo at `assets/logo.png`. Screenshots land in `prints/` under fixed filenames. Metrics not yet supplied — ship visible markers, never invented numbers.
+Three owned apps, seven live client domains, one client SaaS, SAP consulting since 2012. Logo at `assets/logo.png`. Screenshots in `prints/` (5 of 11 so far).
+
+**Ownership is not authorship.** Simplix owns BeMyGuest, Gamma and RastaHale. It built and operates, for clients, the seven websites and the Dharma AI HR ERP. No copy may count all eleven as Simplix property.
 
 ## Direction contract
 
-Seed key: 8743dfd9 (kind: pick)
+Seed key: 8743dfd9 (kind: canon — the standing category-standard door, taken by the user in their own words after seeing the departures-board build: "Hero gigante fullscreen de tecnologia e o resto landing padrão")
 
-**THESIS:** Simplix does not promise delivery; it posts a departures board of things already in the air. Every row is a real product at a real address, live right now.
+**THESIS:** Simplix builds systems that go live and stay live. The page opens on the thing those systems actually are — a working integration fabric — then gets out of the way and lets a conventional, well-made landing do its job.
 
-**FIRST VIEWPORT:** A Solari split-flap board on a slate hull. Bone flaps clatter through the shelf — BEMYGUEST, GAMMA, RASTAHALE, ZEROREd — each with its destination, its year, and a status lamp. One row never flips: SAP, 2012, EM ROTA. The board header carries the wordmark and the primary action.
+**FIRST VIEWPORT:** Full viewport. A live integration mesh on canvas: orthogonal circuit traces across a deep slate field with light pulses travelling them continuously, never looping visibly. Over it, a headline at display scale, one line of positioning, and two actions. Nothing else competes.
 
-**VISITOR PATH:** Board hook → full departures table of all eleven products, each row clickable to the live site → the long SAP route → manifest numbers → boarding order (the form).
+**VISITOR PATH:** Hero → what Simplix does (four service lines) → the portfolio grid of eleven real products → SAP since 2012 as the credibility floor → contact form.
 
-**SIGNATURE INTERACTION:** A real split-flap engine. Flaps rotate on their own hinge and settle letter by letter, so the page is never still. Selecting a row flips the gate panel to that product.
+**SIGNATURE INTERACTION:** The mesh is the signature and it is load-bearing for meaning, not decoration: orthogonal routing with travelling pulses *is* systems integration, which is literally the SAP practice. Service panels light a trace on hover, tying the rest of the page back to it.
 
-**CROSS-SURFACE REACH:** The board is a system: rows, lamps, flap type and the slate/bone/amber material carry into any future case page, product page or deck.
+**CROSS-SURFACE REACH:** The mesh, the slate/azure palette, the hairline panel and the trace-lighting hover carry into any future case page or deck.
 
-**HONEST RISK:** Split-flap is familiar from portfolio sites. Defended by making it load-bearing — it is the proof table itself, not an ornament — and by the one row that refuses to flip.
+**HONEST RISK:** The user asked for the category standard, so familiarity is the brief, not a failure. The risk is blandness. Defended by making the hero mesh genuinely computed rather than a stock gradient, and by keeping one disciplined accent.
 
-## Raises donated by declined challengers
+## Explicit user constraints on this rebuild
 
-- **Scale (from Raygun):** one word is allowed to dominate the viewport at a size the category will not attempt.
-- **Material commitment (from single-hue program):** the board material is the page, not an accent on a neutral template.
-- **Continuous stroke (from neon circuit):** one rail runs the full length of the page, unbroken.
-- **State as mark, not hue (from the cutting bench):** status is a lamp and a flap position, legible without color.
+- **No metrics section, anywhere.** The user's words: "não gostei desses números... bota de uma forma geralzona, macro, não precisa entrar no detalhe de números." The previous manifest band and the `{{PROJETOS}}` pending markers are deleted outright, not restyled. "Desde 2012" survives because it is positioning, not a metric.
+- The rest of the page is deliberately conventional: hero, services, portfolio, credibility, contact.
 
 ## Unresolved
 
-Real metrics (projects, clients, team) and all screenshots pending from the user.
+Six screenshots pending. One line of description pending for 4uTech, Itamaraty, Maximus, Campanha 360, Faith On and Zero Red.

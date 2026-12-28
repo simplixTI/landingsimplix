@@ -1,513 +1,372 @@
 /* ============================================================
-   SIMPLIX — Painel de Partidas
-   Motor split-flap + trilho + formulário. Zero dependências.
+   SIMPLIX — malha de integração + landing. Zero dependências.
    ============================================================ */
 (function () {
   'use strict';
 
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------------------------------------------------------
-     DADOS — somente fatos informados pela Simplix.
-
-     `own` separa o que é produto próprio do que foi construído
-     PARA cliente. A página não pode afirmar posse do que não é
-     dela: sete sites e o ERP são trabalho para terceiros.
-
-     `what` vazio é proposital: para esses sites a Simplix
-     informou o endereço, não a descrição. Nada é inventado.
-     --------------------------------------------------------- */
-  var PRODUCTS = [
-    { code:'SPX 01', name:'BeMyGuest',           flap:'BEMYGUEST',  line:'Aplicativo', what:'Gestão de porta de evento',          own:true,  url:null,                                shot:'bemyguest' },
-    { code:'SPX 02', name:'Gamma',               flap:'GAMMA',      line:'Aplicativo', what:'Mobilidade aquática',                own:true,  url:null,                                shot:'gamma' },
-    { code:'SPX 03', name:'RastaHale',           flap:'RASTAHALE',  line:'Aplicativo', what:'Streaming de aulas de luta',         own:true,  url:null,                                shot:'rastahale' },
-    { code:'SPX 04', name:'ERP de RH',           flap:'DHARMA ERP', line:'SaaS',       what:'Plataforma de RH para a Dharma AI',  own:false, url:null,                                shot:'dharma-erp' },
-    { code:'SPX 05', name:'4uTech',              flap:'4UTECH',     line:'Website',    what:'',                                   own:false, url:'https://4utech.com.br',             shot:'4utech' },
-    { code:'SPX 06', name:'NT Agência 360',      flap:'NT 360',     line:'Website',    what:'NewTech',                            own:false, url:'https://ntagencia360.com.br',       shot:'ntagencia360' },
-    { code:'SPX 07', name:'Instituto Itamaraty', flap:'ITAMARATY',  line:'Website',    what:'',                                   own:false, url:'https://institutoitamaraty.com.br', shot:'institutoitamaraty' },
-    { code:'SPX 08', name:'Maximus Solutions',   flap:'MAXIMUS',    line:'Website',    what:'',                                   own:false, url:'https://maximussolutions.app',      shot:'maximus' },
-    { code:'SPX 09', name:'Campanha 360',        flap:'CAMPANHA',   line:'Website',    what:'',                                   own:false, url:'https://campanha360.com.br',        shot:'campanha360' },
-    { code:'SPX 10', name:'Faith On',            flap:'FAITHON.AI', line:'Website',    what:'',                                   own:false, url:'https://faithon.ai',                shot:'faithon' },
-    { code:'SPX 11', name:'Zero Red',            flap:'ZERO RED',   line:'Website',    what:'',                                   own:false, url:'https://zerored.club',              shot:'zerored' }
-  ];
-
   var $  = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  /* =========================================================
-     1. MOTOR SPLIT-FLAP
-     Cada célula é uma folha real: metade de cima, metade de
-     baixo, e duas abas que giram na dobradiça.
-     ========================================================= */
-  // Nenhum rótulo do quadro usa acento, então o tambor fica curto e a
-  // folha assenta rápido. Números e palavras têm tambores próprios.
-  var CHARS = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-/';
-  var ALPHA = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  var NUMS  = ' 0123456789';
+  /* ---------------------------------------------------------
+     DADOS — somente o que a Simplix informou.
 
-  function Cell(el, charset) {
-    this.el = el;
-    this.charset = charset || CHARS;
-    this.current = ' ';
-    this.timer = null;
+     `own` separa produto próprio de trabalho feito PARA cliente.
+     A página não pode afirmar posse do que não é dela.
 
-    this.top = document.createElement('span');
-    this.top.className = 'cell__half cell__top';
-    this.top.innerHTML = '<span></span>';
-
-    this.bot = document.createElement('span');
-    this.bot.className = 'cell__half cell__bot';
-    this.bot.innerHTML = '<span></span>';
-
-    el.appendChild(this.top);
-    el.appendChild(this.bot);
-    this.paint(' ');
-  }
-
-  Cell.prototype.paint = function (ch) {
-    this.current = ch;
-    this.top.firstChild.textContent = ch;
-    this.bot.firstChild.textContent = ch;
-    this.el.classList.toggle('cell--blank', ch === ' ');
-  };
-
-  Cell.prototype.step = function (next) {
-    var prev = this.current;
-    var el = this.el;
-
-    var ft = document.createElement('span');
-    ft.className = 'cell__flip is-top';
-    ft.innerHTML = '<span>' + prev + '</span>';
-
-    var fb = document.createElement('span');
-    fb.className = 'cell__flip is-bot';
-    fb.innerHTML = '<span>' + next + '</span>';
-
-    // a metade de cima já mostra o próximo, escondida atrás da aba que cai
-    this.top.firstChild.textContent = next;
-    el.appendChild(ft);
-    el.appendChild(fb);
-
-    var self = this;
-    window.setTimeout(function () {
-      if (ft.parentNode) { ft.parentNode.removeChild(ft); }
-      if (fb.parentNode) { fb.parentNode.removeChild(fb); }
-      self.paint(next);
-    }, 110);
-  };
-
-  Cell.prototype.to = function (target) {
-    window.clearTimeout(this.timer);
-    target = target.toUpperCase();
-    var set = this.charset;
-    if (set.indexOf(target) === -1) { set = CHARS; this.charset = CHARS; }
-    if (set.indexOf(target) === -1) { target = ' '; }
-
-    if (reduced) { this.paint(target); return; }
-    if (target === this.current) { return; }
-
-    var self = this;
-    var run = function () {
-      var cs = self.charset;
-      var i = cs.indexOf(self.current);
-      var n = cs.charAt((i + 1) % cs.length);
-      self.step(n);
-      if (n === target) { return; }
-      self.timer = window.setTimeout(run, 42 + Math.random() * 14);
-    };
-    run();
-  };
-
-  Cell.prototype.destroy = function () { window.clearTimeout(this.timer); };
-
-  function Board(host, size, cls, charset) {
-    this.cells = [];
-    this.timers = [];
-    host.innerHTML = '';
-    for (var i = 0; i < size; i++) {
-      var el = document.createElement('span');
-      el.className = 'cell' + (cls ? ' ' + cls : '');
-      host.appendChild(el);
-      this.cells.push(new Cell(el, charset));
-    }
-  }
-
-  Board.prototype.show = function (text, stepDelay) {
-    text = (text || '').toUpperCase();
-    var delay = stepDelay === undefined ? 48 : stepDelay;
-    var self = this;
-
-    this.timers.forEach(window.clearTimeout);
-    this.timers = [];
-
-    // quadros de verdade são alinhados à esquerda
-    for (var i = 0; i < this.cells.length; i++) {
-      (function (cell, ch, idx) {
-        if (reduced || !delay) { cell.to(ch); return; }
-        self.timers.push(window.setTimeout(function () { cell.to(ch); }, idx * delay));
-      })(this.cells[i], text.charAt(i) || ' ', i);
-    }
-  };
-
-  Board.prototype.destroy = function () {
-    this.timers.forEach(window.clearTimeout);
-    this.cells.forEach(function (c) { c.destroy(); });
-  };
-
-  /* Uma linha de flaps do tamanho exato do texto. Visual: o leitor de
-     tela recebe o texto por um irmão .sr-only, nunca pelas células. */
-  function flapline(host, text, cls, charset) {
-    var b = new Board(host, text.length, cls || 'cell--xs', charset);
-    return { board: b, text: text, played: false };
-  }
+     `what` vazio é proposital: para esses sites a Simplix passou
+     o endereço, não a descrição. Nada é inventado.
+     --------------------------------------------------------- */
+  var WORK = [
+    { name:'BeMyGuest',           kind:'Aplicativo', what:'Gestão de porta de evento',         own:true,  url:null,                                shot:'bemyguest' },
+    { name:'Gamma',               kind:'Aplicativo', what:'Mobilidade aquática',               own:true,  url:null,                                shot:'gamma' },
+    { name:'RastaHale',           kind:'Aplicativo', what:'Streaming de aulas de luta',        own:true,  url:null,                                shot:'rastahale' },
+    { name:'ERP de RH',           kind:'SaaS',       what:'Plataforma de RH para a Dharma AI', own:false, url:null,                                shot:'dharma-erp' },
+    { name:'4uTech',              kind:'Website',    what:'',                                  own:false, url:'https://4utech.com.br',             shot:'4utech' },
+    { name:'NT Agência 360',      kind:'Website',    what:'NewTech',                           own:false, url:'https://ntagencia360.com.br',       shot:'ntagencia360' },
+    { name:'Instituto Itamaraty', kind:'Website',    what:'',                                  own:false, url:'https://institutoitamaraty.com.br', shot:'institutoitamaraty' },
+    { name:'Maximus Solutions',   kind:'Website',    what:'',                                  own:false, url:'https://maximussolutions.app',      shot:'maximus' },
+    { name:'Campanha 360',        kind:'Website',    what:'',                                  own:false, url:'https://campanha360.com.br',        shot:'campanha360' },
+    { name:'Faith On',            kind:'Website',    what:'',                                  own:false, url:'https://faithon.ai',                shot:'faithon' },
+    { name:'Zero Red',            kind:'Website',    what:'',                                  own:false, url:'https://zerored.club',              shot:'zerored' }
+  ];
 
   /* =========================================================
-     2. O QUADRO DO HERO — nunca para
+     1. MALHA DE INTEGRAÇÃO
+     Traços ortogonais numa grade, com pulsos de luz viajando
+     por eles. Roteamento em L ou Z, como numa placa: é isso
+     que "integração entre sistemas" parece.
      ========================================================= */
-  var heroHost = $('#heroWord');
-  var heroDesc = $('#heroDesc');
-  var heroLine = $('#heroLine');
+  function Mesh(canvas, opts) {
+    opts = opts || {};
+    this.cv = canvas;
+    this.ctx = canvas.getContext('2d');
+    this.cell = opts.cell || 48;
+    this.density = opts.density || 1;
+    this.lineAlpha = opts.lineAlpha || 0.2;
+    this.pulseCount = opts.pulseCount || 24;
+    this.speed = opts.speed || 0.055;
+    this.paths = [];
+    this.pulses = [];
+    this.nodes = [];
+    this.raf = 0;
+    this.running = false;
+    this.w = 0; this.h = 0; this.dpr = 1;
 
-  if (heroHost) {
-    // 10 colunas: o maior rótulo do quadro tem 10 caracteres.
-    var SLOTS = 10;
-    heroHost.style.setProperty('--slots', SLOTS);
-    var board = new Board(heroHost, SLOTS);
-    var idx = 0;
-    var cycleTimer = null;
-    var visible = true;
+    this.onResize = this.resize.bind(this);
+    this.frame = this.tick.bind(this);
 
-    function render(i) {
-      var p = PRODUCTS[i];
-      board.show(p.flap);
-      if (heroDesc) { heroDesc.textContent = p.what ? p.what.toLowerCase() : (p.url ? p.url.replace('https://', '') : ''); }
-      if (heroLine) { heroLine.textContent = p.line.toLowerCase(); }
+    this.resize();
+    window.addEventListener('resize', this.onResize, { passive: true });
+  }
+
+  Mesh.prototype.resize = function () {
+    var r = this.cv.getBoundingClientRect();
+    this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.w = Math.max(1, Math.round(r.width));
+    this.h = Math.max(1, Math.round(r.height));
+    this.cv.width = Math.round(this.w * this.dpr);
+    this.cv.height = Math.round(this.h * this.dpr);
+    this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    this.build();
+    this.draw(true);
+  };
+
+  // caminho ortogonal entre dois pontos da grade, em L ou em Z
+  Mesh.prototype.route = function (ax, ay, bx, by) {
+    var pts;
+    var mode = Math.random();
+    if (mode < 0.4) {
+      pts = [[ax, ay], [bx, ay], [bx, by]];
+    } else if (mode < 0.8) {
+      pts = [[ax, ay], [ax, by], [bx, by]];
+    } else {
+      var mx = ax + (bx - ax) / 2;
+      pts = [[ax, ay], [mx, ay], [mx, by], [bx, by]];
+    }
+    // comprimentos acumulados, para mover o pulso em velocidade constante
+    var segs = [];
+    var total = 0;
+    for (var i = 1; i < pts.length; i++) {
+      var dx = pts[i][0] - pts[i - 1][0];
+      var dy = pts[i][1] - pts[i - 1][1];
+      var len = Math.abs(dx) + Math.abs(dy);
+      if (len === 0) { continue; }
+      segs.push({ x0: pts[i - 1][0], y0: pts[i - 1][1], x1: pts[i][0], y1: pts[i][1], len: len, start: total });
+      total += len;
+    }
+    return total > 0 ? { pts: pts, segs: segs, total: total } : null;
+  };
+
+  Mesh.prototype.build = function () {
+    var cols = Math.ceil(this.w / this.cell) + 1;
+    var rows = Math.ceil(this.h / this.cell) + 1;
+    var snap = function (n, cell) { return Math.round(n) * cell; };
+
+    this.paths = [];
+    this.nodes = [];
+
+    var count = Math.round((cols + rows) * 0.9 * this.density);
+    count = Math.max(16, Math.min(count, 150));
+
+    for (var i = 0; i < count; i++) {
+      var ax = snap(Math.random() * cols, this.cell);
+      var ay = snap(Math.random() * rows, this.cell);
+      var bx = snap(Math.random() * cols, this.cell);
+      var by = snap(Math.random() * rows, this.cell);
+      if (ax === bx && ay === by) { continue; }
+      // caminhos muito curtos não leem como rota
+      if (Math.abs(ax - bx) + Math.abs(ay - by) < this.cell * 3) { continue; }
+      var p = this.route(ax, ay, bx, by);
+      if (p) {
+        this.paths.push(p);
+        this.nodes.push([ax, ay], [bx, by]);
+      }
     }
 
-    function advance() {
-      idx = (idx + 1) % PRODUCTS.length;
-      render(idx);
-      schedule();
+    this.pulses = [];
+    if (!this.paths.length) { return; }
+    var n = Math.min(this.pulseCount, this.paths.length);
+    for (var k = 0; k < n; k++) {
+      this.pulses.push({
+        path: this.paths[Math.floor(Math.random() * this.paths.length)],
+        t: Math.random(),
+        v: this.speed * (0.6 + Math.random() * 0.9)
+      });
     }
+  };
 
-    function schedule() {
-      window.clearTimeout(cycleTimer);
-      if (reduced || !visible) { return; }
-      cycleTimer = window.setTimeout(advance, 3400);
+  Mesh.prototype.pointAt = function (path, t) {
+    var d = t * path.total;
+    var segs = path.segs;
+    for (var i = 0; i < segs.length; i++) {
+      var s = segs[i];
+      if (d <= s.start + s.len) {
+        var k = (d - s.start) / s.len;
+        return [s.x0 + (s.x1 - s.x0) * k, s.y0 + (s.y1 - s.y0) * k];
+      }
     }
+    var last = segs[segs.length - 1];
+    return [last.x1, last.y1];
+  };
 
-    render(0);
-    if (!reduced) { schedule(); }
+  Mesh.prototype.drawTraces = function () {
+    var c = this.ctx;
+    c.lineWidth = 1;
+    c.strokeStyle = 'rgba(143,208,255,' + this.lineAlpha + ')';
+    c.beginPath();
+    for (var i = 0; i < this.paths.length; i++) {
+      var pts = this.paths[i].pts;
+      c.moveTo(pts[0][0] + 0.5, pts[0][1] + 0.5);
+      for (var j = 1; j < pts.length; j++) {
+        c.lineTo(pts[j][0] + 0.5, pts[j][1] + 0.5);
+      }
+    }
+    c.stroke();
 
+    // nós: onde duas rotas se encontram
+    c.fillStyle = 'rgba(143,208,255,' + (this.lineAlpha * 2.4) + ')';
+    for (var n = 0; n < this.nodes.length; n++) {
+      c.fillRect(this.nodes[n][0] - 2, this.nodes[n][1] - 2, 4, 4);
+    }
+  };
+
+  Mesh.prototype.draw = function (staticOnly) {
+    var c = this.ctx;
+    c.clearRect(0, 0, this.w, this.h);
+    this.drawTraces();
+    if (staticOnly) { return; }
+
+    c.lineCap = 'round';
+    for (var i = 0; i < this.pulses.length; i++) {
+      var p = this.pulses[i];
+      var head = this.pointAt(p.path, p.t);
+      var tailT = Math.max(0, p.t - 0.16);
+      var steps = 9;
+
+      // rastro: segmentos curtos com alfa decrescente, seguindo o traço
+      for (var s = 0; s < steps; s++) {
+        var t0 = tailT + (p.t - tailT) * (s / steps);
+        var t1 = tailT + (p.t - tailT) * ((s + 1) / steps);
+        var a = this.pointAt(p.path, t0);
+        var b = this.pointAt(p.path, t1);
+        var alpha = 0.78 * Math.pow((s + 1) / steps, 2.2);
+        c.strokeStyle = 'rgba(143,208,255,' + alpha.toFixed(3) + ')';
+        c.lineWidth = 1 + 1.8 * (s / steps);
+        c.beginPath();
+        c.moveTo(a[0], a[1]);
+        c.lineTo(b[0], b[1]);
+        c.stroke();
+      }
+
+      c.fillStyle = 'rgba(190,230,255,.95)';
+      c.beginPath();
+      c.arc(head[0], head[1], 2.3, 0, Math.PI * 2);
+      c.fill();
+    }
+  };
+
+  Mesh.prototype.tick = function () {
+    if (!this.running) { return; }
+    for (var i = 0; i < this.pulses.length; i++) {
+      var p = this.pulses[i];
+      p.t += p.v / (p.path.total / 100);
+      if (p.t >= 1) {
+        // reentra por outra rota: nenhum ciclo visível se repete
+        p.path = this.paths[Math.floor(Math.random() * this.paths.length)];
+        p.t = 0;
+        p.v = this.speed * (0.6 + Math.random() * 0.9);
+      }
+    }
+    this.draw(false);
+    this.raf = window.requestAnimationFrame(this.frame);
+  };
+
+  Mesh.prototype.start = function () {
+    if (this.running || reduced) { return; }
+    this.running = true;
+    this.raf = window.requestAnimationFrame(this.frame);
+  };
+
+  Mesh.prototype.stop = function () {
+    this.running = false;
+    window.cancelAnimationFrame(this.raf);
+  };
+
+  var meshes = [];
+
+  function mountMesh(el, opts) {
+    if (!el) { return; }
+    var m = new Mesh(el, opts);
+    meshes.push(m);
+
+    if (reduced) { m.draw(true); return; }
+
+    // só anima o que está na tela
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
-        visible = entries[0].isIntersecting;
-        if (visible) { schedule(); } else { window.clearTimeout(cycleTimer); }
-      }, { threshold: 0.15 }).observe(heroHost);
+        if (entries[0].isIntersecting) { m.start(); } else { m.stop(); }
+      }, { threshold: 0.01 }).observe(el);
+    } else {
+      m.start();
     }
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) { window.clearTimeout(cycleTimer); } else { schedule(); }
+  }
+
+  mountMesh($('#mesh'), { cell: 50, pulseCount: 30, density: 1.7, lineAlpha: 0.22 });
+  mountMesh($('#meshSap'), { cell: 44, pulseCount: 12, density: 1.1, lineAlpha: 0.16, speed: 0.042 });
+
+  document.addEventListener('visibilitychange', function () {
+    meshes.forEach(function (m) {
+      if (document.hidden) { m.stop(); }
+      else if (m.cv.getBoundingClientRect().bottom > 0) { m.start(); }
     });
-  }
-
-  /* =========================================================
-     3. RELÓGIO DO QUADRO
-     ========================================================= */
-  var clock = $('#clock');
-  if (clock) {
-    var tick = function () {
-      var d = new Date();
-      var p = function (n) { return n < 10 ? '0' + n : '' + n; };
-      clock.textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
-      clock.setAttribute('datetime', d.toISOString());
-    };
-    tick();
-    window.setInterval(tick, 1000);
-  }
-
-  /* =========================================================
-     4. TABELA DE PARTIDAS + PORTÃO
-     A coluna SITUAÇÃO é feita de flaps: o motor carrega a
-     tabela de prova, não só o hero.
-     ========================================================= */
-  var rowsHost = $('#depRows');
-  var statusLines = [];
-
-  if (rowsHost) {
-    var gateScreen = $('#gateScreen');
-    var gateShot = null;
-    var gateBlank = $('#gateBlank');
-    var gateWord  = $('#gateBlankWord');
-    var gateName  = $('#gateName');
-    var gateFlapHost = $('#gateFlap');
-    var gateDesc  = $('#gateDesc');
-    var gateLink  = $('#gateLink');
-    var gateToken = 0;
-    var gateFlap = null;
-
-    function ensureShot() {
-      if (gateShot) { return gateShot; }
-      gateShot = document.createElement('img');
-      gateShot.loading = 'lazy';
-      gateShot.decoding = 'async';
-      gateScreen.insertBefore(gateShot, gateBlank);
-      return gateShot;
-    }
-
-    PRODUCTS.forEach(function (p, i) {
-      var li = document.createElement('li');
-      var row = document.createElement(p.url ? 'a' : 'button');
-      row.className = 'dep__row';
-      if (p.url) {
-        row.href = p.url;
-        row.target = '_blank';
-        row.rel = 'noopener';
-      } else {
-        row.type = 'button';
-      }
-
-      var dest = p.url
-        ? '<span class="dep__dest">' + p.url.replace('https://', '') + '</span>'
-        : '<span class="dep__dest dep__dest--none">' + (p.own ? 'aplicativo próprio' : 'plataforma de cliente') + '</span>';
-
-      // vocabulário curto, como num quadro de verdade
-      var status = p.url ? 'NO AR' : 'ATIVO';
-      var what = p.what ? '<span class="dep__what">' + p.what + '</span>' : '';
-
-      row.innerHTML =
-        '<span class="dep__code">' + p.code + '</span>' +
-        '<span class="dep__name">' + p.name + what + '</span>' +
-        '<span class="dep__line">' + p.line + '</span>' +
-        dest +
-        '<span class="dep__status"><span class="lamp"></span>' +
-          '<span class="sr-only">' + (p.url ? 'No ar' : 'Em operação') + '</span>' +
-          '<span class="flapline" aria-hidden="true"></span>' +
-        '</span>';
-
-      statusLines.push(flapline($('.flapline', row), status, 'cell--xs', ALPHA));
-
-      var select = function () {
-        $$('.dep__row', rowsHost).forEach(function (r) { r.classList.remove('is-active'); });
-        row.classList.add('is-active');
-        showGate(p);
-      };
-      row.addEventListener('mouseenter', select);
-      row.addEventListener('focus', select);
-
-      // os quatro aplicativos não têm endereço público: o clique leva o
-      // visitante ao portão em vez de não fazer nada
-      if (!p.url) {
-        row.addEventListener('click', function () {
-          select();
-          var gate = $('#gate');
-          if (gate) {
-            gate.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
-            gate.classList.remove('is-struck');
-            void gate.offsetWidth;
-            gate.classList.add('is-struck');
-          }
-        });
-      }
-
-      li.appendChild(row);
-      rowsHost.appendChild(li);
-    });
-
-    function showGate(p) {
-      if (!gateName) { return; }
-      gateName.textContent = p.name;
-      gateDesc.textContent = p.what || (p.url ? p.url.replace('https://', '') : p.line);
-      gateWord.textContent = p.flap;
-      if (gateFlapHost) {
-        // remonta no tamanho exato do rótulo: sem folhas vazias sobrando
-        if (gateFlap && gateFlap.cells.length !== p.flap.length) { gateFlap.destroy(); gateFlap = null; }
-        if (!gateFlap) { gateFlap = new Board(gateFlapHost, p.flap.length, 'cell--sm'); }
-        gateFlap.show(p.flap, 26);
-      }
-
-      if (p.url) {
-        gateLink.href = p.url;
-        gateLink.hidden = false;
-        gateLink.textContent = 'Abrir ' + p.url.replace('https://', '');
-      } else {
-        gateLink.hidden = true;
-      }
-
-      // tenta o print em qualquer extensão; sem nenhum, cai no fallback
-      // tipográfico sem quebrar a página
-      var exts = ['.png', '.jpg', '.jpeg', '.webp'];
-      var token = ++gateToken;
-
-      (function tryExt(i) {
-        if (i >= exts.length) {
-          if (token !== gateToken) { return; }
-          if (gateShot) { gateShot.hidden = true; gateShot.removeAttribute('src'); gateShot.alt = ''; }
-          gateBlank.style.display = '';
-          return;
-        }
-        var probe = new Image();
-        probe.onload = function () {
-          if (token !== gateToken) { return; }
-          var img = ensureShot();
-          img.src = probe.src;
-          img.alt = 'Tela do ' + p.name;
-          img.hidden = false;
-          gateBlank.style.display = 'none';
-        };
-        probe.onerror = function () { tryExt(i + 1); };
-        probe.src = 'prints/' + p.shot + exts[i];
-      })(0);
-    }
-
-    showGate(PRODUCTS[0]);
-
-    // no celular não existe hover: a linha que cruza o meio da tela comanda
-    // o portão, então o print acompanha a rolagem
-    var touchQuery = window.matchMedia('(max-width: 1059px)');
-    if ('IntersectionObserver' in window) {
-      var centreIo = new IntersectionObserver(function (entries) {
-        if (!touchQuery.matches) { return; }
-        entries.forEach(function (e) {
-          if (!e.isIntersecting) { return; }
-          var i = $$('.dep__row', rowsHost).indexOf(e.target);
-          if (i < 0) { return; }
-          $$('.dep__row', rowsHost).forEach(function (r) { r.classList.remove('is-active'); });
-          e.target.classList.add('is-active');
-          showGate(PRODUCTS[i]);
-        });
-      }, { rootMargin: '-45% 0px -45% 0px' });
-      $$('.dep__row', rowsHost).forEach(function (r) { centreIo.observe(r); });
-    }
-  }
-
-  /* =========================================================
-     5. FAIXA DE ANOS — 2012 até hoje
-     ========================================================= */
-  var stripYears = $('#stripYears');
-  if (stripYears) {
-    var now = new Date().getFullYear();
-    for (var y = 2012; y <= now; y++) {
-      var b = document.createElement('span');
-      b.className = 'year';
-      b.setAttribute('data-y', y);
-      stripYears.appendChild(b);
-    }
-  }
-
-  /* =========================================================
-     6. MANIFESTO EM FLAPS
-     ========================================================= */
-  var manifestLines = [];
-  $$('#manifestRow dd[data-flap]').forEach(function (dd) {
-    var text = dd.getAttribute('data-flap');
-    var sr = document.createElement('span');
-    sr.className = 'sr-only';
-    sr.textContent = text;
-    var host = document.createElement('span');
-    host.className = 'flapline';
-    host.setAttribute('aria-hidden', 'true');
-    dd.appendChild(sr);
-    dd.appendChild(host);
-    manifestLines.push(flapline(host, text, 'cell--sm', NUMS));
   });
 
   /* =========================================================
-     7. REVEALS
+     2. GRADE DE TRABALHOS
      ========================================================= */
-  var revealTargets = $$('.sec__head, .sec__h2, .sec__sub, .route__p, .strip, .manifest__row, .manifest__pending, .manifest__note, .form, .gate');
-  revealTargets.forEach(function (el) { el.classList.add('reveal'); });
+  var grid = $('#workGrid');
 
-  function markIn(el) { el.classList.add('is-in'); }
-
-  function playLines(lines, stagger) {
-    lines.forEach(function (l, i) {
-      if (l.played) { return; }
-      l.played = true;
-      window.setTimeout(function () { l.board.show(l.text, 30); }, reduced ? 0 : i * stagger);
-    });
+  function shotHTML(item) {
+    return '<div class="card__shot">' +
+             '<div class="card__blank"><b>' + item.name + '</b>' +
+             '<span>imagem em breve</span></div>' +
+           '</div>';
   }
 
-  if ('IntersectionObserver' in window && !reduced) {
-    var io = new IntersectionObserver(function (entries, obs) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) { return; }
-        markIn(e.target);
-        obs.unobserve(e.target);
-      });
-    }, { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
-    revealTargets.forEach(function (el) { io.observe(el); });
+  if (grid) {
+    WORK.forEach(function (item) {
+      var li = document.createElement('li');
+      li.setAttribute('data-kind', item.kind);
 
-    // a cascata de estalos desce a tabela conforme ela entra
-    var rowIo = new IntersectionObserver(function (entries, obs) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) { return; }
-        var all = $$('.dep__row');
-        var i = all.indexOf(e.target);
-        window.setTimeout(function () { markIn(e.target); }, Math.max(0, i % 6) * 65);
-        var line = statusLines[i];
-        if (line && !line.played) {
-          line.played = true;
-          window.setTimeout(function () { line.board.show(line.text, 34); }, 220 + (i % 6) * 90);
-        }
-        obs.unobserve(e.target);
-      });
-    }, { threshold: 0.1 });
-    $$('.dep__row').forEach(function (el) { rowIo.observe(el); });
+      var tag = item.url ? 'a' : 'div';
+      var card = document.createElement(tag);
+      card.className = 'card';
+      if (item.url) {
+        card.href = item.url;
+        card.target = '_blank';
+        card.rel = 'noopener';
+      }
 
-    var yearIo = new IntersectionObserver(function (entries, obs) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) { return; }
-        $$('.year').forEach(function (el, i) {
-          window.setTimeout(function () { markIn(el); }, i * 45);
+      var what = item.what
+        ? '<p class="card__what">' + item.what + '</p>'
+        : '<p class="card__what">' + (item.own ? 'Produto próprio da Simplix' : 'Projeto para cliente') + '</p>';
+
+      var foot = item.url
+        ? '<span class="dot"></span><span class="card__link">' + item.url.replace('https://', '') + '</span>'
+        : '<span class="dot"></span><span>' + (item.own ? 'Em operação' : 'Em operação para cliente') + '</span>';
+
+      card.innerHTML =
+        shotHTML(item) +
+        '<div class="card__body">' +
+          '<div class="card__top">' +
+            '<h3 class="card__name">' + item.name + '</h3>' +
+            '<span class="card__kind">' + item.kind + '</span>' +
+          '</div>' +
+          what +
+          '<div class="card__foot">' + foot + '</div>' +
+        '</div>';
+
+      li.appendChild(card);
+      grid.appendChild(li);
+
+      // O print entra só se existir. A própria <img> percorre as extensões
+      // pelo seu onerror: sondar com um Image() separado baixava o arquivo
+      // duas vezes e criava uma corrida entre a sonda e a imagem real.
+      var slot = $('.card__shot', card);
+      var blank = $('.card__blank', card);
+      var exts = ['.jpg', '.webp', '.png', '.jpeg'];
+      var img = document.createElement('img');
+      var at = 0;
+
+      img.alt = 'Tela de ' + item.name;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      // Nao esconder a <img>: loading="lazy" so baixa o que esta
+      // renderizado, entao display:none impediria o carregamento e
+      // nem load nem error chegariam. Quem cobre e a placa, por cima.
+      img.addEventListener('load', function () {
+        if (blank.parentNode) { blank.remove(); }
+      });
+      img.addEventListener('error', function () {
+        at += 1;
+        if (at < exts.length) { img.src = 'prints/' + item.shot + exts[at]; return; }
+        // nenhuma extensão existe: a placa fica e a <img> sai do documento
+        img.remove();
+      });
+
+      slot.insertBefore(img, blank);
+      img.src = 'prints/' + item.shot + exts[0];
+    });
+
+    // filtros
+    $$('.chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var want = chip.getAttribute('data-filter');
+        $$('.chip').forEach(function (c) {
+          var on = c === chip;
+          c.classList.toggle('is-on', on);
+          c.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
-        obs.unobserve(e.target);
+        $$('#workGrid > li').forEach(function (li) {
+          var kind = li.getAttribute('data-kind');
+          li.classList.toggle('is-out', want !== 'todos' && kind !== want);
+        });
       });
-    }, { threshold: 0.4 });
-    if (stripYears) { yearIo.observe(stripYears); }
-
-    var mIo = new IntersectionObserver(function (entries, obs) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) { return; }
-        playLines(manifestLines, 130);
-        obs.unobserve(e.target);
-      });
-    }, { threshold: 0.4 });
-    var mRow = $('#manifestRow');
-    if (mRow) { mIo.observe(mRow); }
-  } else {
-    revealTargets.forEach(markIn);
-    $$('.dep__row, .year').forEach(markIn);
-    playLines(statusLines, 0);
-    playLines(manifestLines, 0);
+      chip.setAttribute('aria-pressed', chip.classList.contains('is-on') ? 'true' : 'false');
+    });
   }
 
   /* =========================================================
-     8. TRILHO + MASTHEAD — um rAF só para toda a página
+     3. NAV + REVEALS
      ========================================================= */
-  var railFill = $('#railFill');
-  var ticks = $$('.rail__ticks li');
-  var masthead = $('#masthead');
+  var nav = $('#nav');
   var queued = false;
-
   function onScroll() {
-    var y = window.scrollY || window.pageYOffset;
-    var max = document.documentElement.scrollHeight - window.innerHeight;
-    var pct = max > 0 ? Math.min(1, y / max) : 0;
-
-    if (railFill) { railFill.style.height = (pct * 100) + '%'; }
-    if (masthead) { masthead.classList.toggle('is-stuck', y > 40); }
-
-    var mid = y + window.innerHeight * 0.4;
-    var active = null;
-    ticks.forEach(function (li) {
-      var sec = document.getElementById(li.getAttribute('data-target'));
-      if (sec && sec.offsetTop <= mid) { active = li; }
-    });
-    ticks.forEach(function (li) { li.classList.toggle('is-on', li === active); });
-
+    if (nav) { nav.classList.toggle('is-stuck', (window.scrollY || window.pageYOffset) > 30); }
     queued = false;
   }
-
   window.addEventListener('scroll', function () {
     if (queued) { return; }
     queued = true;
@@ -515,8 +374,26 @@
   }, { passive: true });
   onScroll();
 
+  var revealTargets = $$('.sec, .svc__item, .work__filters, .work__grid > li, .sap__in > *, .contact__lede, .form');
+  revealTargets.forEach(function (el) { el.classList.add('reveal'); });
+
+  if ('IntersectionObserver' in window && !reduced) {
+    var io = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) { return; }
+        var sibs = Array.prototype.slice.call(e.target.parentNode.children);
+        var i = sibs.indexOf(e.target);
+        window.setTimeout(function () { e.target.classList.add('is-in'); }, Math.min(i, 5) * 70);
+        obs.unobserve(e.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    revealTargets.forEach(function (el) { io.observe(el); });
+  } else {
+    revealTargets.forEach(function (el) { el.classList.add('is-in'); });
+  }
+
   /* =========================================================
-     9. FORMULÁRIO
+     4. FORMULÁRIO
      ========================================================= */
   var form = $('#form');
   if (form) {
@@ -528,7 +405,7 @@
     var MSG = {
       'f-nome':  'Diz como a gente te chama.',
       'f-email': 'Precisamos de um e-mail válido para responder.',
-      'f-linha': 'Escolha uma linha — mesmo que seja "ainda não sei".',
+      'f-linha': 'Selecione uma opção, mesmo que seja "ainda não sei".',
       'f-msg':   'Duas linhas já bastam: o que precisa existir.'
     };
 
@@ -557,7 +434,6 @@
       statusEl.className = 'form__status is-bad';
       if (label) { label.textContent = originalLabel; }
       submitBtn.disabled = false;
-      form.classList.remove('is-sending');
     }
 
     form.addEventListener('submit', function (e) {
@@ -579,7 +455,6 @@
       if (!window.fetch) { return; }
       e.preventDefault();
 
-      form.classList.add('is-sending');
       submitBtn.disabled = true;
       if (label) { label.textContent = 'Enviando…'; }
       statusEl.textContent = '';
@@ -592,18 +467,14 @@
       })
         .then(function (r) { return r.json().catch(function () { return null; }); })
         .then(function (data) {
-          // o FormSubmit responde 200 mesmo quando recusa o envio: o que
-          // vale é o campo `success` do corpo, não o status HTTP
+          // o FormSubmit responde 200 mesmo recusando: o que vale é
+          // o campo `success` do corpo, não o status HTTP
           var ok = data && (data.success === true || data.success === 'true');
-          if (!ok) {
-            var why = (data && data.message) ? String(data.message) : '';
-            throw new Error(why || 'envio recusado');
-          }
+          if (!ok) { throw new Error('recusado'); }
           form.reset();
-          statusEl.textContent = 'Ordem recebida. Respondemos de contato@simplix.digital.';
+          statusEl.textContent = 'Recebido. Respondemos de contato@simplix.digital.';
           statusEl.className = 'form__status is-ok';
           if (label) { label.textContent = 'Enviado'; }
-          form.classList.remove('is-sending');
           window.setTimeout(function () {
             if (label && label.textContent === 'Enviado') { label.textContent = originalLabel; }
             submitBtn.disabled = false;

@@ -1,3 +1,6 @@
 # capturas de inspeção (geradas, não fazem parte do site)
 .impeccable/review/
 .impeccable/build/
+
+# prints originais, antes do corte da cromagem do navegador
+prints/_originais/
