@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Static HTML + CSS + vanilla JS, confirmed by the user over Next.js/Astro. Motion layer via GSAP (+ ScrollTrigger) and Lenis for smooth scroll, loaded from CDN. No build step; deployable to any static host.
+Static HTML + CSS + vanilla JS, confirmed by the user over Next.js/Astro. **Zero runtime dependencies**: GSAP, ScrollTrigger and Lenis were considered and deliberately not used — the split-flap engine, the scroll rail and every reveal run on IntersectionObserver plus a single `requestAnimationFrame` loop, so the page carries no CDN payload and never flashes. The only external request is the Google Fonts stylesheet (Barlow Condensed + Barlow). No build step; deployable to any static host.
 
 ## Users
 
@@ -66,7 +66,8 @@ Visitors arrive cold, mostly by link or referral, often on mobile. They are comp
 ## Evidence on Hand
 
 - **Real and verifiable now:** the 2012 start date for SAP consulting, three named applications, seven named live websites, one named SaaS client (Dharma AI). These are the page's proof.
-- **Promised but not yet delivered by the user:** the logo file, screenshots of the apps and sites, and real metrics (project/client/team counts). The user chose to type the metrics and then did not supply them, so the build ships `{{...}}` markers in the stats band rather than numbers. **Nothing in these three categories may be invented.** Until screenshots arrive, portfolio items are presented through their real names, real domains and live links.
+- **Ownership is not authorship, and the page must never blur the two.** Simplix *owns* three applications (BeMyGuest, Gamma, RastaHale). It *built and operates, for clients*, the seven websites and the HR ERP for Dharma AI. Any phrasing that counts all eleven as Simplix property — "onze produtos próprios", "nossos produtos", a metric labelled as owned — is a fabricated commercial claim and is forbidden. The shipped copy states the split explicitly.
+- **Promised but not yet delivered by the user:** the logo file, screenshots of the apps and sites, and real metrics (project/client/team counts). The user chose to type the metrics and then did not supply them, so the build ships visible `{{PROJETOS}}` / `{{CLIENTES}}` / `{{TIME}}` markers in a dashed pending band, with a line stating no value was estimated. Five of eleven screenshots have since arrived; the other six fall back to a typographic plate reading "imagem ainda não embarcada". **Nothing in these three categories may be invented.** Until screenshots arrive, portfolio items are presented through their real names, real domains and live links.
 - **Absent and must not be fabricated:** testimonials, case studies, named enterprise clients, awards, press, certifications, and any performance or revenue claim.
 
 ## Product Principles

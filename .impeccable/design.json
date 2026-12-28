@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T00:00:00.000Z",
+  "title": "Design System: Simplix — Painel de Partidas",
+  "extensions": {
+    "colorMeta": {
+      "hull": { "role": "neutral", "displayName": "Hull", "canonical": "#0A1319", "tonalRamp": ["#05090C", "#0A1319", "#0E1A22", "#122530", "#1A3443", "#264758", "#3C6478", "#8EA5B2"] },
+      "hull-2": { "role": "neutral", "displayName": "Hull Lifted", "canonical": "#0E1A22", "tonalRamp": ["#070E13", "#0B151C", "#0E1A22", "#142530", "#1C333F", "#2A4858", "#426C80", "#95ADBA"] },
+      "hull-3": { "role": "neutral", "displayName": "Hull Open", "canonical": "#122530", "tonalRamp": ["#09141B", "#0D1C25", "#122530", "#18323F", "#20424F", "#2F5A6B", "#467C90", "#9BB4C0"] },
+      "slate": { "role": "neutral", "displayName": "Slate", "canonical": "#263A47", "tonalRamp": ["#101A20", "#18262F", "#1F303B", "#263A47", "#2F4756", "#3C5A6C", "#6A8798", "#AFC2CD"] },
+      "slate-2": { "role": "neutral", "displayName": "Slate Light", "canonical": "#35505F", "tonalRamp": ["#15222A", "#1E3039", "#273F4B", "#35505F", "#426174", "#567C92", "#7FA2B5", "#BCCFDA"] },
+      "flap": { "role": "secondary", "displayName": "Flap Bone", "canonical": "#E9E4D8", "tonalRamp": ["#2B2920", "#44402F", "#5F5A45", "#7D775E", "#9D977C", "#BCB59C", "#D4CDBD", "#E9E4D8"] },
+      "flap-2": { "role": "secondary", "displayName": "Flap Bone Shadowed", "canonical": "#D4CDBD", "tonalRamp": ["#26231A", "#3C3828", "#56503B", "#716A51", "#8F876B", "#ACA488", "#C4BCA6", "#D4CDBD"] },
+      "ink": { "role": "neutral", "displayName": "Panel Ink", "canonical": "#0D1217", "tonalRamp": ["#05080A", "#0D1217", "#151D24", "#1F2B35", "#2C3C49", "#415767", "#6C8696", "#B3C3CD"] },
+      "amber": { "role": "primary", "displayName": "Signal Amber", "canonical": "#FF9E1B", "tonalRamp": ["#3A2103", "#5C3506", "#8A5A14", "#B5741A", "#DC8C1B", "#FF9E1B", "#FFBB60", "#FFDCA8"] },
+      "jade": { "role": "tertiary", "displayName": "Live Jade", "canonical": "#4FC08D", "tonalRamp": ["#0C2B1D", "#13432C", "#1B5C3D", "#27754F", "#328F61", "#4FC08D", "#8CD9B4", "#BFF5DC"] },
+      "text": { "role": "neutral", "displayName": "Board Text", "canonical": "#DDE6EB", "tonalRamp": ["#1D2529", "#2C383E", "#3F4F58", "#566A75", "#728A96", "#95ABB7", "#BACBD4", "#DDE6EB"] },
+      "muted": { "role": "neutral", "displayName": "Board Muted", "canonical": "#8EA5B2", "tonalRamp": ["#121A1E", "#1D282E", "#2B3A43", "#3D525E", "#55707E", "#7190A0", "#8EA5B2", "#C3D3DB"] },
+      "placeholder": { "role": "neutral", "displayName": "Placeholder", "canonical": "#76909E", "tonalRamp": ["#0F1619", "#192327", "#253439", "#36494F", "#4B626A", "#62808A", "#76909E", "#AFC3CC"] },
+      "alert-border": { "role": "tertiary", "displayName": "Alert Border", "canonical": "#E8705A", "tonalRamp": ["#33130D", "#4E1D14", "#6E2B1E", "#92392A", "#B84B38", "#D85F48", "#E8705A", "#F5A795"] },
+      "alert-text": { "role": "tertiary", "displayName": "Alert Text", "canonical": "#F08E79", "tonalRamp": ["#381A13", "#55261C", "#753728", "#9A4836", "#C05C46", "#DC7259", "#F08E79", "#F9BCAC"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The single hero headline. Sentence case, Flap Bone, capped at 19ch with text-wrap: balance." },
+      "headline": { "displayName": "Headline", "purpose": "Every section h2. Same material as Display; the hero earns its place by position, not a bigger ramp step." },
+      "metric": { "displayName": "Metric", "purpose": "Manifest figures, rendered through the flap engine on the NUMS drum. Tabular." },
+      "title": { "displayName": "Title", "purpose": "Product names in the departures table. Uppercase condensed." },
+      "lede": { "displayName": "Lede", "purpose": "The hero paragraph only. 72ch, text-wrap: pretty." },
+      "body": { "displayName": "Body", "purpose": "Section prose at 60-64ch. The human voice; never condensed." },
+      "action": { "displayName": "Action", "purpose": "All buttons. Uppercase condensed at 0.09em." },
+      "label": { "displayName": "Label", "purpose": "Instrument chrome: board header, column heads, field labels, rail ticks. 0.16-0.24em uppercase, never a decorative kicker." },
+      "flap": { "displayName": "Flap", "purpose": "The character printed on a flap sheet. Owned by .cell span; no section selector may repaint or resize it." }
+    },
+    "shadows": [
+      { "name": "board-frame", "value": "0 28px 56px -38px #000, inset 0 1px 0 rgba(233,228,216,.07)", "purpose": "The hero frame only: deep diffuse drop plus a hairline of light on the top edge." },
+      { "name": "button-lift", "value": "0 12px 24px -10px rgba(0,0,0,.85)", "purpose": "Primary button hover, paired with translateY(-2px)." },
+      { "name": "button-lift-ghost", "value": "0 10px 24px -12px rgba(0,0,0,.9)", "purpose": "Ghost button hover." },
+      { "name": "field-focus", "value": "0 0 0 1px var(--amber), 0 10px 22px -14px rgba(0,0,0,.9)", "purpose": "Doubles the amber focus border into a 2px ring and lifts the input well." },
+      { "name": "lamp-lens", "value": "inset 0 0 0 1px rgba(191,245,220,.55)", "purpose": "The glass rim of a status lamp. Inset only: a lamp is a lit lens, never a coloured halo." },
+      { "name": "hinge-highlight", "value": "0 1px 0 rgba(233,228,216,.18)", "purpose": "The light line under a flap cell's hinge bar." },
+      { "name": "frame-hairline", "value": "inset 0 0 0 1px rgba(53,80,95,.4)", "purpose": "The recessed face of a blank flap cell." }
+    ],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(.16,1,.3,1)", "purpose": "Default easing for every state transition, reveal and lift." },
+      { "name": "ease-flap", "value": "cubic-bezier(.4,.05,.3,1)", "purpose": "The flap hinge only. Fast out, settled landing." },
+      { "name": "flip-duration", "value": "110ms", "purpose": "One flap leaf falling. The JS cleanup timer matches this exactly." },
+      { "name": "flap-step", "value": "42ms + up to 14ms jitter", "purpose": "Interval between consecutive characters on the drum; the jitter keeps cells from locking into a mechanical unison." },
+      { "name": "board-stagger", "value": "48ms (default), 26-34ms (small boards)", "purpose": "Per-cell delay across a board so it settles column by column, left to right." },
+      { "name": "hero-cycle", "value": "3400ms", "purpose": "Dwell on each hero product before the board turns. Paused when offscreen or when the tab is hidden." },
+      { "name": "lamp-blink", "value": "blink 2.6s steps(1,end) infinite", "purpose": "Live lamp. Stepped, not eased: a lamp switches, it does not fade." },
+      { "name": "sweep", "value": "sweep .7s cubic-bezier(.16,1,.3,1)", "purpose": "Light sweep across the primary button on hover, the same gesture as a board turning." },
+      { "name": "strike", "value": "strike .45s cubic-bezier(.16,1,.3,1)", "purpose": "The gate panel lands once when an address-less product is selected. Disabled under reduced motion." },
+      { "name": "reveal", "value": "opacity .7s / transform .8s", "purpose": "Scroll-in for section content. Only applied when the js class is present." },
+      { "name": "row-cascade", "value": "65ms x (index % 6)", "purpose": "Departures rows arrive in waves of six, like flaps turning down the board." }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "380px" },
+      { "name": "sm", "value": "560px" },
+      { "name": "form", "value": "640px" },
+      { "name": "masthead", "value": "720px" },
+      { "name": "md", "value": "760px" },
+      { "name": "route", "value": "980px" },
+      { "name": "gate", "value": "1060px" },
+      { "name": "shell", "value": "1200px" },
+      { "name": "rail", "value": "1360px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single call to action. Amber fill, ink text, 2px corners, and a light sweep on hover.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\"><span>Começar um projeto</span></a>",
+      "css": ".ds-btn { position:relative; display:inline-flex; align-items:center; justify-content:center; gap:.5rem; min-height:48px; padding:.85rem 1.6rem; border-radius:2px; font-family:\"Barlow Condensed\",\"Arial Narrow\",system-ui,sans-serif; font-size:1.05rem; font-weight:600; letter-spacing:.09em; text-transform:uppercase; text-decoration:none; cursor:pointer; overflow:hidden; white-space:nowrap; transition:transform .28s cubic-bezier(.16,1,.3,1), box-shadow .28s cubic-bezier(.16,1,.3,1), background-color .28s cubic-bezier(.16,1,.3,1), color .28s cubic-bezier(.16,1,.3,1), border-color .28s cubic-bezier(.16,1,.3,1); } .ds-btn span { position:relative; z-index:2; } .ds-btn-primary { background:#FF9E1B; color:#0D1217; border:1px solid #FF9E1B; } .ds-btn-primary::after { content:\"\"; position:absolute; inset:0; z-index:1; background:linear-gradient(100deg, transparent 20%, rgba(255,255,255,.55) 50%, transparent 80%); transform:translateX(-120%); } .ds-btn-primary:hover { transform:translateY(-2px); box-shadow:0 12px 24px -10px rgba(0,0,0,.85); } .ds-btn-primary:hover::after { animation:ds-sweep .7s cubic-bezier(.16,1,.3,1); } .ds-btn-primary:focus-visible { outline:2px solid #FF9E1B; outline-offset:3px; } .ds-btn-primary:active { transform:translateY(0); } @keyframes ds-sweep { to { transform:translateX(120%); } }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "The secondary path. Transparent with a slate hairline that goes bone on hover; no fill change, ever.",
+      "html": "<a class=\"ds-btn ds-btn-ghost\" href=\"#\"><span>Ver o quadro completo</span></a>",
+      "css": ".ds-btn { position:relative; display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:.85rem 1.6rem; border-radius:2px; font-family:\"Barlow Condensed\",\"Arial Narrow\",system-ui,sans-serif; font-size:1.05rem; font-weight:600; letter-spacing:.09em; text-transform:uppercase; text-decoration:none; cursor:pointer; white-space:nowrap; transition:transform .28s cubic-bezier(.16,1,.3,1), box-shadow .28s cubic-bezier(.16,1,.3,1), border-color .28s cubic-bezier(.16,1,.3,1); } .ds-btn-ghost { background:transparent; color:#DDE6EB; border:1px solid #35505F; } .ds-btn-ghost:hover { border-color:#E9E4D8; color:#E9E4D8; transform:translateY(-2px); box-shadow:0 10px 24px -12px rgba(0,0,0,.9); } .ds-btn-ghost:focus-visible { outline:2px solid #FF9E1B; outline-offset:3px; } .ds-btn-ghost:active { transform:translateY(0); }"
+    },
+    {
+      "name": "Flap Cell",
+      "kind": "custom",
+      "refersTo": "flap-cell",
+      "description": "The module the whole world is built from: a 1.4:1 bone sheet split at a hinged midline, lower half a half-step darker. Shown here mid-turn.",
+      "html": "<span class=\"ds-flaprow\"><span class=\"ds-cell\"><span class=\"ds-cell-half ds-cell-top\"><span>S</span></span><span class=\"ds-cell-half ds-cell-bot\"><span>S</span></span></span><span class=\"ds-cell\"><span class=\"ds-cell-half ds-cell-top\"><span>P</span></span><span class=\"ds-cell-half ds-cell-bot\"><span>P</span></span></span><span class=\"ds-cell ds-cell-blank\"><span class=\"ds-cell-half ds-cell-top\"><span> </span></span><span class=\"ds-cell-half ds-cell-bot\"><span> </span></span></span><span class=\"ds-cell\"><span class=\"ds-cell-half ds-cell-top\"><span>X</span></span><span class=\"ds-cell-half ds-cell-bot\"><span>X</span></span></span></span>",
+      "css": ".ds-flaprow { display:inline-flex; gap:4px; } .ds-cell { --cw:3.2rem; position:relative; width:var(--cw); height:calc(var(--cw) * 1.4); perspective:340px; font-family:\"Barlow Condensed\",\"Arial Narrow\",system-ui,sans-serif; font-weight:700; font-size:calc(var(--cw) * 1.12); line-height:1; color:#0D1217; flex:none; } .ds-cell-half { position:absolute; left:0; width:100%; height:50%; overflow:hidden; background:#E9E4D8; display:flex; justify-content:center; backface-visibility:hidden; } .ds-cell-half span { display:block; height:calc(var(--cw) * 1.4); line-height:calc(var(--cw) * 1.4); color:#0D1217; } .ds-cell-top { top:0; align-items:flex-start; border-radius:3px 3px 0 0; } .ds-cell-bot { bottom:0; align-items:flex-end; background:#D4CDBD; border-radius:0 0 3px 3px; } .ds-cell-bot span { margin-top:calc(var(--cw) * -1.4 / 2); } .ds-cell::after { content:\"\"; position:absolute; left:0; right:0; top:50%; height:2px; background:rgba(13,18,23,.55); transform:translateY(-1px); z-index:5; box-shadow:0 1px 0 rgba(233,228,216,.18); } .ds-cell-blank .ds-cell-half { background:#122530; box-shadow:inset 0 0 0 1px rgba(53,80,95,.4); } .ds-cell-blank .ds-cell-bot { background:#0E1A22; }"
+    },
+    {
+      "name": "Departures Row",
+      "kind": "custom",
+      "refersTo": "departure-row",
+      "description": "One product on the board: flight code, name, line, destination, status. Hover, focus and active share one treatment; the amber bar stays pinned to the border while the content slides.",
+      "html": "<ul class=\"ds-rows\"><li><a class=\"ds-row\" href=\"#\"><span class=\"ds-code\">SPX 06</span><span class=\"ds-name\">NT Agência 360<span class=\"ds-what\">NewTech</span></span><span class=\"ds-line\">Website</span><span class=\"ds-dest\">ntagencia360.com.br</span><span class=\"ds-status\"><span class=\"ds-lamp\"></span>No ar</span></a></li></ul>",
+      "css": ".ds-rows { list-style:none; margin:0; padding:0; } .ds-row { position:relative; display:grid; grid-template-columns:4.7rem minmax(0,1fr) 5rem minmax(12rem,auto) 7rem; gap:.8rem; align-items:center; width:100%; text-align:left; padding:1.05rem .75rem; background:transparent; border:0; border-bottom:1px solid rgba(53,80,95,.3); color:#DDE6EB; text-decoration:none; cursor:pointer; transition:background-color .3s cubic-bezier(.16,1,.3,1); } .ds-row::before { content:\"\"; position:absolute; left:0; top:0; bottom:0; width:2px; background:#FF9E1B; transform:scaleY(0); transform-origin:center; transition:transform .35s cubic-bezier(.16,1,.3,1); } .ds-row > * { transition:transform .3s cubic-bezier(.16,1,.3,1); } .ds-row:hover, .ds-row:focus-visible { background:rgba(53,80,95,.26); outline:none; } .ds-row:hover::before, .ds-row:focus-visible::before { transform:scaleY(1); } .ds-row:hover > *, .ds-row:focus-visible > * { transform:translateX(7px); } .ds-row:hover .ds-status, .ds-row:focus-visible .ds-status { transform:none; } .ds-code { font-family:\"Barlow Condensed\",\"Arial Narrow\",system-ui,sans-serif; font-weight:700; font-size:.95rem; letter-spacing:.1em; color:#0D1217; background:#D4CDBD; padding:.22rem .45rem; border-radius:2px; justify-self:start; font-variant-numeric:tabular-nums; } .ds-name { font-family:\"Barlow Condensed\",\"Arial Narrow\",system-ui,sans-serif; font-weight:700; font-size:1.32rem; letter-spacing:.03em; text-transform:uppercase; color:#E9E4D8; line-height:1.12; } .ds-what { display:block; font-family:Barlow,system-ui,sans-serif; font-size:.88rem; font-weight:400; letter-spacing:0; text-transform:none; color:#8EA5B2; margin-top:.15rem; } .ds-line { font-family:\"Barlow Condensed\",\"Arial Narrow\",system-ui,sans-serif; font-size:.8rem; letter-spacing:.16em; text-transform:uppercase; color:#8EA5B2; } .ds-dest { font-family:Barlow,system-ui,sans-serif; font-size:.88rem; color:#DDE6EB; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; } .ds-status { display:inline-flex; align-items:center; gap:.45rem; font-family:\"Barlow Condensed\",\"Arial Narrow\",system-ui,sans-serif; font-size:.8rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:#4FC08D; } .ds-lamp { width:9px; height:9px; flex:none; display:inline-block; border-radius:1px; background:radial-gradient(circle at 38% 32%, #BFF5DC 0%, #4FC08D 48%, #27754F 100%); box-shadow:inset 0 0 0 1px rgba(191,245,220,.55); }"
+    },
+    {
+      "name": "Status Lamps",
+      "kind": "chip",
+      "refersTo": "departure-row",
+      "description": "State as mark, not hue: a square lit jade lens for live, a hollow amber circle for the one permanent route. Each always carries a word.",
+      "html": "<span class=\"ds-lampset\"><span class=\"ds-stat ds-stat-live\"><span class=\"ds-lamp ds-lamp-live\"></span>No ar agora</span><span class=\"ds-stat ds-stat-route\"><span class=\"ds-lamp-route\"></span>Em rota</span></span>",
+      "css": ".ds-lampset { display:inline-flex; gap:1.5rem; align-items:center; } .ds-stat { display:inline-flex; align-items:center; gap:.5rem; font-family:\"Barlow Condensed\",\"Arial Narrow\",system-ui,sans-serif; font-size:.78rem; font-weight:600; letter-spacing:.24em; text-transform:uppercase; } .ds-stat-live { color:#8EA5B2; } .ds-stat-route { color:#FF9E1B; letter-spacing:.1em; font-size:.92rem; } .ds-lamp { width:9px; height:9px; flex:none; display:inline-block; border-radius:1px; background:radial-gradient(circle at 38% 32%, #BFF5DC 0%, #4FC08D 48%, #27754F 100%); box-shadow:inset 0 0 0 1px rgba(191,245,220,.55); } .ds-lamp-live { animation:ds-blink 2.6s steps(1,end) infinite; } .ds-lamp-route { width:10px; height:10px; flex:none; display:inline-block; background:none; border:2px solid #FF9E1B; border-radius:50%; } @keyframes ds-blink { 0%,78% { opacity:1; } 80%,88% { opacity:.25; } 90%,100% { opacity:1; } } @media (prefers-reduced-motion:reduce) { .ds-lamp-live { animation:none; } }"
+    },
+    {
+      "name": "Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "A recessed hull well inside a slate hairline, with a condensed uppercase label above it and an amber double-ring on focus.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-f-email\">E-mail</label><input id=\"ds-f-email\" type=\"email\" placeholder=\"voce@empresa.com.br\"><span class=\"ds-err\">Precisamos de um e-mail válido para responder.</span></div>",
+      "css": ".ds-field { display:flex; flex-direction:column; gap:.4rem; min-width:0; max-width:420px; } .ds-field label { font-family:\"Barlow Condensed\",\"Arial Narrow\",system-ui,sans-serif; font-size:.8rem; font-weight:600; letter-spacing:.17em; text-transform:uppercase; color:#8EA5B2; } .ds-field input { width:100%; padding:.85rem .9rem; min-height:50px; background:rgba(14,26,34,.75); border:1px solid rgba(53,80,95,.7); border-radius:2px; color:#DDE6EB; font-family:Barlow,system-ui,sans-serif; font-size:1rem; transition:border-color .25s cubic-bezier(.16,1,.3,1), background-color .25s cubic-bezier(.16,1,.3,1), box-shadow .25s cubic-bezier(.16,1,.3,1); } .ds-field input::placeholder { color:#76909E; opacity:1; } .ds-field input:focus { outline:none; border-color:#FF9E1B; background:rgba(18,37,48,.9); box-shadow:0 0 0 1px #FF9E1B, 0 10px 22px -14px rgba(0,0,0,.9); } .ds-field input:focus-visible { outline:none; } .ds-err { font-family:\"Barlow Condensed\",\"Arial Narrow\",system-ui,sans-serif; font-size:.82rem; letter-spacing:.06em; color:#F08E79; }"
+    },
+    {
+      "name": "Masthead Navigation",
+      "kind": "nav",
+      "refersTo": "button-sm",
+      "description": "Fixed bar, transparent at rest and blurred hull past 40px of scroll. Condensed uppercase links with an amber underline that scales in from the left.",
+      "html": "<header class=\"ds-masthead ds-stuck\"><span class=\"ds-brand\">SIMPLIX</span><nav class=\"ds-nav\"><a href=\"#\">Produtos</a><a href=\"#\">SAP</a><a href=\"#\">A casa</a></nav><a class=\"ds-btn-sm\" href=\"#\"><span>Começar um projeto</span></a></header>",
+      "css": ".ds-masthead { display:flex; align-items:center; gap:1.5rem; padding:.95rem 2.25rem; background:rgba(10,19,25,0); border-bottom:1px solid transparent; transition:background .4s cubic-bezier(.16,1,.3,1), border-color .4s cubic-bezier(.16,1,.3,1); } .ds-stuck { background:rgba(10,19,25,.86); backdrop-filter:blur(14px) saturate(140%); -webkit-backdrop-filter:blur(14px) saturate(140%); border-bottom-color:rgba(53,80,95,.5); } .ds-brand { font-family:\"Barlow Condensed\",\"Arial Narrow\",system-ui,sans-serif; font-weight:700; font-size:1.35rem; letter-spacing:.18em; color:#E9E4D8; transition:color .3s cubic-bezier(.16,1,.3,1); } .ds-brand:hover { color:#FF9E1B; } .ds-nav { margin-left:auto; display:flex; gap:1.5rem; } .ds-nav a { position:relative; font-family:\"Barlow Condensed\",\"Arial Narrow\",system-ui,sans-serif; font-size:.95rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:#8EA5B2; text-decoration:none; padding:.3rem 0; transition:color .25s cubic-bezier(.16,1,.3,1); } .ds-nav a::after { content:\"\"; position:absolute; left:0; bottom:0; height:1px; width:100%; background:#FF9E1B; transform:scaleX(0); transform-origin:left center; transition:transform .3s cubic-bezier(.16,1,.3,1); } .ds-nav a:hover, .ds-nav a:focus-visible { color:#DDE6EB; } .ds-nav a:hover::after, .ds-nav a:focus-visible::after { transform:scaleX(1); } .ds-btn-sm { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:.5rem 1.1rem; background:#FF9E1B; color:#0D1217; border:1px solid #FF9E1B; border-radius:2px; font-family:\"Barlow Condensed\",\"Arial Narrow\",system-ui,sans-serif; font-size:.92rem; font-weight:600; letter-spacing:.09em; text-transform:uppercase; text-decoration:none; white-space:nowrap; transition:transform .28s cubic-bezier(.16,1,.3,1), box-shadow .28s cubic-bezier(.16,1,.3,1); } .ds-btn-sm:hover { transform:translateY(-2px); box-shadow:0 12px 24px -10px rgba(0,0,0,.85); }"
+    },
+    {
+      "name": "Gate Panel",
+      "kind": "card",
+      "refersTo": "gate-panel",
+      "description": "The sticky 16:10 screen beside the table. With no screenshot shipped it falls back to a slate hatch carrying the product name and a plain note, never a broken image.",
+      "html": "<aside class=\"ds-gate\"><div class=\"ds-gate-screen\"><div class=\"ds-gate-blank\"><span class=\"ds-gate-word\">BEMYGUEST</span><span class=\"ds-gate-note\">imagem ainda não embarcada</span></div></div><div class=\"ds-gate-meta\"><strong>BeMyGuest</strong><span>Gestão de porta de evento</span><a class=\"ds-gate-link\" href=\"#\">Abrir destino</a></div></aside>",
+      "css": ".ds-gate { max-width:360px; border:1px solid rgba(53,80,95,.55); background:linear-gradient(180deg, rgba(18,37,48,.5), rgba(10,19,25,.4)); padding:.75rem; } .ds-gate-screen { position:relative; aspect-ratio:16/10; overflow:hidden; background:#0E1A22; border:1px solid rgba(53,80,95,.4); display:grid; place-items:center; } .ds-gate-blank { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.5rem; padding:1rem; text-align:center; background-image:repeating-linear-gradient(135deg, rgba(53,80,95,.22) 0 10px, transparent 10px 20px); } .ds-gate-word { font-family:\"Barlow Condensed\",\"Arial Narrow\",system-ui,sans-serif; font-weight:700; letter-spacing:.08em; font-size:2rem; color:#8EA5B2; text-transform:uppercase; } .ds-gate-note { font-family:\"Barlow Condensed\",\"Arial Narrow\",system-ui,sans-serif; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:#8EA5B2; opacity:.9; } .ds-gate-meta { display:flex; flex-direction:column; gap:.2rem; padding:.9rem .4rem .35rem; } .ds-gate-meta strong { font-family:\"Barlow Condensed\",\"Arial Narrow\",system-ui,sans-serif; font-size:1.35rem; letter-spacing:.04em; color:#E9E4D8; font-weight:700; } .ds-gate-meta > span { font-family:Barlow,system-ui,sans-serif; font-size:.92rem; color:#8EA5B2; } .ds-gate-link { margin-top:.5rem; align-self:flex-start; font-family:\"Barlow Condensed\",\"Arial Narrow\",system-ui,sans-serif; font-size:.86rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:#FF9E1B; text-decoration:none; border-bottom:1px solid currentColor; padding-bottom:2px; transition:opacity .25s cubic-bezier(.16,1,.3,1); } .ds-gate-link:hover { opacity:.75; } .ds-gate-link:focus-visible { outline:2px solid #FF9E1B; outline-offset:3px; }"
+    },
+    {
+      "name": "Manifest Band",
+      "kind": "card",
+      "refersTo": "pending-value",
+      "description": "Verified figures as large tabular condensed numerals over a 1px slate grid, with unsupplied values held in a dashed pending slot so a gap can never become an estimate.",
+      "html": "<div><dl class=\"ds-manifest\"><div><dd>2012</dd><dt>Consultoria SAP desde</dt></div><div><dd>11</dd><dt>Produtos no ar</dt></div></dl><dl class=\"ds-manifest ds-pending\"><div><dd>{{CLIENTES}}</dd><dt>Clientes atendidos</dt></div></dl><p class=\"ds-manifest-note\">Números ainda não informados. Nenhum valor foi estimado.</p></div>",
+      "css": ".ds-manifest { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:1px; margin:0; padding:0; background:rgba(53,80,95,.45); border:1px solid rgba(53,80,95,.45); } .ds-manifest > div { background:#0A1319; padding:1.5rem 1rem; display:flex; flex-direction:column; gap:.75rem; align-items:center; text-align:center; transition:background-color .35s cubic-bezier(.16,1,.3,1); } .ds-manifest > div:hover { background:#122530; } .ds-manifest dd { margin:0; font-family:\"Barlow Condensed\",\"Arial Narrow\",system-ui,sans-serif; font-weight:700; font-size:3.8rem; line-height:1; letter-spacing:-.02em; color:#E9E4D8; font-variant-numeric:tabular-nums; } .ds-manifest dt { font-family:\"Barlow Condensed\",\"Arial Narrow\",system-ui,sans-serif; font-size:.75rem; letter-spacing:.16em; text-transform:uppercase; color:#8EA5B2; line-height:1.4; } .ds-pending { margin-top:1px; border-top:0; } .ds-pending dd { font-size:1.6rem; letter-spacing:.02em; color:#8EA5B2; opacity:.75; padding:.25rem .6rem; border:1px dashed rgba(142,165,178,.45); border-radius:2px; } .ds-manifest-note { margin:1rem 0 0; text-align:center; font-family:Barlow,system-ui,sans-serif; font-size:.86rem; color:#8EA5B2; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Departures Board",
+    "overview": "This is not a dark theme with an airport motif bolted on. The page is a Solari board: a cold slate hull, a lit frame bolted to it, and bone-coloured flaps that clatter through real characters on their own hinges. The material is the product shelf — every row on the board is a thing that is already in the air, at a real address. The hull is tinted blue, never pure black (hull #0A1319), and it carries a fixed cold glow at the top of the viewport plus a fine horizontal scan grain over everything, so the surface reads as a physical panel under a terminal light rather than a web page.\n\nDensity is generous at the page scale (sections breathe at 9rem/6rem) and tight at the instrument scale (board chrome, column heads and status cells are small, wide-tracked, and uppercase). The split-flap engine is load-bearing, not ornamental: it renders the hero word, the SITUAÇÃO column of the proof table, the gate label and the manifest figures. Because the board is the proof table, motion never has to justify itself — but it also never obstructs reading, and the whole thing degrades to a genuinely static board under prefers-reduced-motion.\n\nOne rule governs the composition above all: content is visible by default. Nothing is hidden for a scroll reveal unless the js class is on <html>, set by an inline script in <head> before the stylesheet applies. A visitor with a failed script gets the whole board, plain.",
+    "keyCharacteristics": [
+      "Slate hull, bone flaps, one amber signal — material commitment, not accent-on-neutral.",
+      "A real per-character split-flap engine (Cell / Board / flapline) with per-type character drums.",
+      "State is a lamp shape plus a word, legible without colour.",
+      "One continuous rail runs the full height of the page, unbroken.",
+      "Hairline structure: 1px borders at low-alpha slate, almost no radius, no hard shadows.",
+      "Uppercase condensed instrument chrome against sentence-case Barlow prose."
+    ],
+    "rules": [
+      { "name": "The Hairline Slate Rule", "body": "Every border, divider, panel wash and column rule in this system is rgba(53,80,95, α) — Slate Light at alpha, never a new grey. Structure is one material seen through different amounts of air.", "section": "colors" },
+      { "name": "The One Signal Rule", "body": "Amber is the only call. If a surface has two amber elements competing for the same decision, one of them is wrong. Jade reports; amber asks.", "section": "colors" },
+      { "name": "The Never-Black Rule", "body": "No pure black anywhere in a field or a type colour. The hull is blue-tinted (#0A1319) and printed characters are Panel Ink (#0D1217). Pure black appears only inside shadow rgba.", "section": "colors" },
+      { "name": "The Two-Width Rule", "body": "Condensed for anything the board itself would print; regular Barlow for anything a person wrote. A paragraph never goes condensed; a status never goes regular.", "section": "typography" },
+      { "name": "The Tabular Figures Rule", "body": "Any number that can change or be compared — clock, flight codes, metrics, destinations — is font-variant-numeric: tabular-nums. Digits must not shift the layout when they flip.", "section": "typography" },
+      { "name": "The Board Chrome Rule", "body": "The small uppercase condensed label is instrument chrome: it belongs to a lamp, a clock, a column head, a form field or a rail tick. It is not a decorative kicker; it never sits above a headline as a standalone eyebrow.", "section": "typography" },
+      { "name": "The Unbroken Rail Rule", "body": "The rail line exists at every width. Below 1360px its labels disappear and it narrows to 6px, but the stroke itself never breaks or vanishes.", "section": "layout" },
+      { "name": "The No-Hidden-Content Rule", "body": "overflow-x: hidden is never set on body (it kills the gate's position: sticky), and nothing is allowed to exceed the shell width in the first place.", "section": "layout" },
+      { "name": "The Diffuse-Only Rule", "body": "Shadows are wide, soft and negative-spread (-10px to -38px), always straight down. A hard offset shadow does not belong to this world.", "section": "elevation" },
+      { "name": "The Grain Rule", "body": "The whole page carries a fixed 1px/3px horizontal repeating-linear-gradient at 40% opacity in multiply, plus a fixed cold radial glow at the top. Both are pointer-events: none, sit at z-index 0–1 with content at 2, and the grain is removed entirely under reduced motion.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do build new surfaces out of the existing modules: the hull, the hairline-framed panel, the departures row, the status lamp and the flap cell. The board is a system, not one page's decoration.",
+      "Do keep content visible by default and gate every reveal behind the js class set inline in <head> (.js .reveal { opacity: 0 }). A surface with no script still shows everything.",
+      "Do give every status a shape and a word alongside its colour — square lit lens for live, hollow amber circle for the permanent route.",
+      "Do draw structure with rgba(53,80,95, α) hairlines at 2px radius or less.",
+      "Do size flap rows from their container (100cqi), not the viewport, so a board never overflows its frame.",
+      "Do pick the narrowest character drum that fits the content (NUMS for figures, ALPHA for words) and keep new board labels unaccented.",
+      "Do honour prefers-reduced-motion with a genuinely finished static state: flaps painted, rows and years at full opacity, grain removed, no blink.",
+      "Do keep prose in Barlow regular at 60–72ch and instrument chrome in Barlow Condensed uppercase."
+    ],
+    "donts": [
+      "Don't introduce a second accent. Amber asks, jade reports; a third signal colour has no role here.",
+      "Don't use pure black for a field or a type colour — the hull is blue-tinted and printed characters are Panel Ink.",
+      "Don't add hard offset shadows or raise the radius: shadows are wide, soft, negative-spread and straight down, and corners stay at 1–3px.",
+      "Don't repaint or resize the character printed on a flap from a section selector; .cell span owns its ink, family, weight and tracking.",
+      "Don't let a flapline be the only carrier of its text — always ship the .sr-only sibling and mark the host aria-hidden.",
+      "Don't set overflow-x: hidden on body; it breaks the gate's sticky behaviour.",
+      "Don't use the small uppercase condensed label as a decorative kicker above a heading. It belongs to a lamp, a clock, a column or a field.",
+      "Don't use glyph-icon fonts or <img> icons; this build draws its arrow, lamps and brackets in CSS and masks the logo.",
+      "Don't invent a number to fill a pending slot — use the dashed pending-value treatment instead."
+    ]
+  }
+}
